@@ -13,7 +13,6 @@ function festival(date: Date): string {
   if(m===12 && d===25) return "Merry Christmas";
   if(m===8 && d===14) return "Happy Pakistan Independence Day";
   if(m===8 && d===15) return "Happy India Independence Day";
-  if(m===12 && d===2) return "Happy UAE National Day";
   if(m===9 && d===23) return "Happy Saudi National Day";
   if(m===12 && d===16) return "Happy Bahrain National Day";
   if(m===12 && d===18) return "Happy Qatar National Day";
@@ -24,6 +23,28 @@ function festival(date: Date): string {
   if(m===6 && d===5) return "World Environment Day";
   if(m===5 && d===1) return "International Workers' Day";
   if(m===10 && d===17) return "Omani Women's Day";
+  const asianDays:Record<string,string>={
+    "1-4":"Myanmar Independence Day","2-4":"Sri Lanka Independence Day",
+    "2-11":"Iran National Day","2-23":"Japan National Day • Brunei National Day",
+    "3-26":"Bangladesh Independence Day","4-17":"Syria Independence Day",
+    "5-22":"Yemen National Day","5-25":"Jordan Independence Day",
+    "5-26":"Georgia Independence Day","5-28":"Azerbaijan Independence Day",
+    "6-12":"Philippines Independence Day • Russia National Day",
+    "7-11":"Mongolia National Day","8-9":"Singapore National Day",
+    "8-17":"Indonesia Independence Day","8-19":"Afghanistan Independence Day",
+    "8-31":"Malaysia National Day • Kyrgyzstan Independence Day",
+    "9-1":"Uzbekistan Independence Day","9-2":"Vietnam National Day",
+    "9-9":"Tajikistan Independence Day • North Korea National Day",
+    "9-19":"Nepal National Day","9-21":"Armenia Independence Day",
+    "9-27":"Turkmenistan Independence Day","10-1":"China National Day • Cyprus Independence Day",
+    "10-3":"South Korea National Day • Iraq National Day",
+    "10-25":"Kazakhstan Republic Day","10-29":"Türkiye Republic Day",
+    "11-9":"Cambodia Independence Day","11-15":"Palestine National Day",
+    "11-22":"Lebanon Independence Day","11-28":"Timor-Leste Independence Proclamation Day",
+    "12-5":"Thailand National Day","12-17":"Bhutan National Day"
+  };
+  if(m===12 && d===2) return "Happy UAE National Day • Laos National Day";
+  if(asianDays[m+"-"+d]) return asianDays[m+"-"+d];
   const [hm,hd]=parts("islamic-umalqura").map(Number);
   if(hm===10 && hd<=3) return "Eid Mubarak";
   if(hm===12 && hd>=10 && hd<=12) return "Eid Mubarak";
