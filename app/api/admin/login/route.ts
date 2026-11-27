@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     httpOnly: true, secure: process.env.NODE_ENV === "production",
     sameSite: "strict", path: "/", maxAge: Math.min(data.expires_in || 3600, 3600),
   });
-  if(data.refresh_token) response.cookies.set("kz_admin_refresh", data.refresh_token, {httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:28800});
+  if(body.rememberLogin === true && data.refresh_token) response.cookies.set("kz_admin_refresh", data.refresh_token, {httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:28800});
+  else response.cookies.delete("kz_admin_refresh");
   return response;
 }
