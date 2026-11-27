@@ -2174,3 +2174,9 @@ html,body{max-width:100%;overflow-x:hidden}
  }
  .footer .kz-footer-links-group .kz-footer-social{gap:9px 17px}
 }
+
+/* Single navigation on mobile: use the existing dropdown only. */
+@media (max-width: 900px) {
+  .header .navbar > .navlinks { display: none !important; }
+  .header .navbar > .kz-mobile-menu { display: block; }
+}
