@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useRef, useEffect, useState } from "react";
 
-function festival(date: Date): string {
+function localFestival(date: Date): string {
   const parts = (calendar: string) => {
     const p = new Intl.DateTimeFormat("en-US", {calendar,timeZone:"Asia/Muscat",month:"numeric",day:"numeric"}).formatToParts(date);
     return [p.find(v=>v.type==="month")?.value,p.find(v=>v.type==="day")?.value];
@@ -80,6 +80,14 @@ function festival(date: Date): string {
   return globalDays[m+"-"+d] || "";
 }
 
+const worldNationalDays:Record<string,string[]> = {"1-1":["Cuba","Haiti","Sudan","Slovakia"],"1-26":["Australia"],"1-31":["Nauru"],"2-6":["New Zealand"],"2-7":["Grenada"],"2-15":["Serbia"],"2-16":["Lithuania"],"2-17":["Kosovo"],"2-18":["Gambia"],"2-22":["Saint Lucia"],"2-23":["Guyana"],"2-24":["Estonia"],"2-27":["Dominican Republic"],"3-3":["Bulgaria"],"3-6":["Ghana"],"3-12":["Mauritius"],"3-17":["Ireland"],"3-20":["Tunisia"],"3-21":["Namibia"],"3-25":["Greece"],"4-4":["Senegal"],"4-18":["Zimbabwe"],"4-26":["Tanzania"],"4-27":["Netherlands","South Africa","Sierra Leone","Togo"],"5-1":["Marshall Islands"],"5-3":["Poland"],"5-8":["Vatican City"],"5-15":["Paraguay"],"5-17":["Norway"],"5-20":["Cameroon"],"5-24":["Eritrea"],"5-25":["Argentina"],"5-28":["Ethiopia"],"5-30":["Croatia"],"6-1":["Samoa"],"6-2":["Italy"],"6-4":["Tonga"],"6-5":["Denmark"],"6-6":["Sweden"],"6-10":["Portugal"],"6-17":["Iceland"],"6-23":["Luxembourg"],"6-25":["Slovenia","Mozambique"],"6-26":["Madagascar"],"6-27":["Djibouti"],"6-29":["Seychelles"],"6-30":["DR Congo"],"7-1":["Canada","Burundi","Rwanda","Somalia"],"7-3":["Belarus"],"7-4":["United States"],"7-5":["Cabo Verde","Venezuela"],"7-6":["Comoros","Malawi"],"7-7":["Solomon Islands"],"7-9":["Palau","South Sudan"],"7-10":["Bahamas"],"7-12":["Kiribati","São Tomé and Príncipe"],"7-13":["Montenegro"],"7-14":["France"],"7-20":["Colombia"],"7-21":["Belgium"],"7-23":["Egypt"],"7-26":["Liberia","Maldives"],"7-28":["Peru"],"7-30":["Vanuatu","Morocco"],"8-1":["Benin","Switzerland"],"8-6":["Bolivia","Jamaica"],"8-7":["Côte d’Ivoire"],"8-10":["Ecuador"],"8-11":["Chad"],"8-15":["Liechtenstein","Republic of the Congo"],"8-17":["Gabon"],"8-24":["Ukraine"],"8-25":["Uruguay"],"8-27":["Moldova"],"8-31":["Trinidad and Tobago"],"9-3":["San Marino"],"9-6":["Eswatini"],"9-7":["Brazil"],"9-8":["Andorra","North Macedonia"],"9-15":["Costa Rica","El Salvador","Guatemala","Honduras","Nicaragua"],"9-16":["Mexico","Papua New Guinea"],"9-18":["Chile"],"9-19":["Saint Kitts and Nevis"],"9-21":["Belize","Malta"],"9-22":["Mali"],"9-24":["Guinea-Bissau"],"9-30":["Botswana"],"10-1":["Nigeria","Tuvalu"],"10-2":["Guinea"],"10-3":["Germany"],"10-4":["Lesotho"],"10-9":["Uganda"],"10-10":["Fiji"],"10-12":["Spain","Equatorial Guinea"],"10-23":["Hungary"],"10-24":["Zambia"],"10-26":["Austria"],"10-27":["Saint Vincent and the Grenadines"],"10-28":["Czechia"],"11-1":["Algeria","Antigua and Barbuda"],"11-3":["Dominica","Panama","Micronesia"],"11-4":["Tonga"],"11-11":["Angola","Poland"],"11-18":["Latvia"],"11-19":["Monaco"],"11-25":["Suriname","Bosnia and Herzegovina"],"11-28":["Albania","Mauritania"],"11-30":["Barbados"],"12-1":["Romania","Central African Republic"],"12-6":["Finland"],"12-11":["Burkina Faso"],"12-12":["Kenya"],"12-18":["Niger"],"12-24":["Libya"]};
+function festival(date:Date):string{
+ const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",month:"numeric",day:"numeric"}).formatToParts(date);
+ const key=Number(p.find(x=>x.type==="month")?.value)+"-"+Number(p.find(x=>x.type==="day")?.value);
+ const local=localFestival(date);
+ const names=worldNationalDays[key]||[];
+ return [local,names.length?names.join(" • ")+" — National Day":""].filter(Boolean).join(" | ");
+}
 export default function SiteIntro(){
   const [greeting,setGreeting]=useState("");
   useEffect(()=>{const update=()=>{try{setGreeting(festival(new Date()));}catch{setGreeting("");}};update();const timer=setInterval(update,60000);return()=>clearInterval(timer);},[]);
@@ -96,7 +104,7 @@ export default function SiteIntro(){
   const symbols = islamic ? ["☾","✦","⋆"] : christmas ? ["❄","✦","❄"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["✧","✺","✦"] : ["✦","✧","⋆"];
   return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {background: `radial-gradient(ellipse at 50% 55%, ${accent}35, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
-    <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span>{!quick && greeting && <div style={{marginTop:20,color:accent,fontSize:"clamp(18px,4vw,30px)",fontWeight:700,textAlign:"center",padding:"0 16px",textShadow:"0 0 24px #d4af3755"}}>✦ {greeting} ✦</div>}</div>
+    <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span>{!quick && greeting && <div style={{marginTop:20,color:accent,fontSize:greeting.length>85?"clamp(13px,2.5vw,19px)":"clamp(18px,4vw,30px)",fontWeight:700,textAlign:"center",padding:"0 16px",textShadow:"0 0 24px #d4af3755"}}>✦ {greeting} ✦</div>}</div>
     {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%3]}</span>)}</div>}
     <div className="intro-floor"/><div className="intro-shine"/>
   </div>
