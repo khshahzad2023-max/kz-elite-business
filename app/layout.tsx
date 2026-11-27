@@ -17,7 +17,7 @@ export const metadata = {
 const nav = [
   ["Buy Cars","/cars"],
   ["Sell Your Car","/sell-your-car"],
-  ["Sold Cars","/sold-cars"],
+  ["Doorstep Car Care","/#doorstep-car-care"],
   ["Find a Car","/find-a-car"],
   ["Car Finance","/finance-assistance"],
 ];
