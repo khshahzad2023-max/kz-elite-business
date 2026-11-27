@@ -1878,13 +1878,13 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 /* K&Z finance assistance homepage — premium navy-and-gold, fully scoped. */
-.kz-home-v3 #finance-assistance.kz-finance-premium{
+.kz-home-v3 :is(#finance-assistance,#doorstep-car-care).kz-finance-premium{
  position:relative;isolation:isolate;overflow:hidden;
  padding:56px 0 54px;
  background:radial-gradient(ellipse 54% 80% at 94% 35%,rgba(32,81,133,.36),transparent 82%),linear-gradient(130deg,#08192d 0%,#112c4b 56%,#08182d 100%);
  border-top:1px solid rgba(229,191,115,.19);border-bottom:1px solid rgba(229,191,115,.18);
 }
-.kz-home-v3 #finance-assistance.kz-finance-premium:before{
+.kz-home-v3 :is(#finance-assistance,#doorstep-car-care).kz-finance-premium:before{
  content:"";position:absolute;inset:-200px -190px auto auto;width:510px;height:510px;
  border:1px solid rgba(232,192,119,.18);border-radius:50%;pointer-events:none;
 }
@@ -1939,7 +1939,7 @@ html,body{max-width:100%;overflow-x:hidden}
  .kz-finance-visual{min-height:220px}
 }
 @media(max-width:800px){
- .kz-home-v3 #finance-assistance.kz-finance-premium{padding:38px 0 42px}
+ .kz-home-v3 :is(#finance-assistance,#doorstep-car-care).kz-finance-premium{padding:38px 0 42px}
  .kz-finance-top{grid-template-columns:1fr}
  .kz-finance-visual{min-height:205px;max-width:560px}
  .kz-finance-steps{grid-template-columns:1fr;gap:12px;margin-top:25px}
