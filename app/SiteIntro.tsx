@@ -8,7 +8,7 @@ function festival(date: Date): string {
     return [p.find(v=>v.type==="month")?.value,p.find(v=>v.type==="day")?.value];
   };
   const [m,d]=parts("gregory").map(Number);
-  if(m===11 && (d===20||d===21)) return "Happy Oman National Day";
+  if(m===11 && (d===20||d===21)) return d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day";
   if(m===1 && d===1) return "Happy New Year";
   if(m===12 && d===25) return "Merry Christmas";
   if(m===8 && d===14) return "Happy Pakistan Independence Day";
@@ -36,7 +36,27 @@ function festival(date: Date): string {
   const year=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",year:"numeric"}).format(date));
   const diwali:Record<number,string>={2026:"11-8",2027:"10-29",2028:"10-17",2029:"11-5",2030:"10-26"};
   if(diwali[year]===m+"-"+d) return "Happy Diwali";
-  return "";
+  const globalDays:Record<string,string>={
+    "1-24":"International Day of Education",
+    "3-20":"International Day of Happiness",
+    "3-22":"World Water Day",
+    "4-7":"World Health Day",
+    "4-22":"Earth Day",
+    "5-15":"International Day of Families",
+    "6-8":"World Oceans Day",
+    "8-12":"International Youth Day",
+    "9-8":"International Literacy Day",
+    "9-21":"International Day of Peace",
+    "9-27":"World Tourism Day",
+    "10-5":"World Teachers' Day",
+    "10-10":"World Mental Health Day",
+    "10-16":"World Food Day",
+    "11-20":"World Children's Day",
+    "11-26":"World Sustainable Transport Day",
+    "12-3":"International Day of Persons with Disabilities",
+    "12-10":"Human Rights Day"
+  };
+  return globalDays[m+"-"+d] || "";
 }
 
 export default function SiteIntro(){
