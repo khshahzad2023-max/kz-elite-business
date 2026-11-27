@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Home(){
  return <main className="kz-home-v3">
-  <Link href="/admin/cars" className="kz-owner-dashboard-tab" aria-label="Open K&Z owner car dashboard"><span className="kz-owner-dashboard-tab-symbol">▦</span><span className="kz-owner-dashboard-tab-text">OWNER DASHBOARD</span></Link>
+
   <section className="kz-brand-opening kz-intro-v4">
    <div className="kz-muscat-bg" aria-hidden="true"/>
 
@@ -61,7 +61,7 @@ export default function Home(){
    </div>
   </section>
 
-  <section id="doorstep-car-care" className="section kz-finance-premium">
+  <section id="doorstep-car-care" className="section kz-finance-premium" style={{paddingBlock:"48px"}}>
    <div className="container kz-finance-container">
     <div className="kz-finance-copy">
      <div className="kz-finance-eyebrow"><span/>DOORSTEP CAR CARE SOLUTIONS</div>
@@ -69,7 +69,7 @@ export default function Home(){
      <p className="kz-finance-lead">We pick up your car, take care of the required service and deliver it back to you.</p>
     </div>
     <div className="kz-finance-steps">
-     {["Car Servicing & Maintenance","Car Washing (Exterior & Interior)","Tyre Replacement & Tyre Services","Battery Replacement & Checkup","Car Polishing & Detailing","Other Automotive Requirements"].map((service,i)=><div className="kz-finance-step" key={service}><span>{String(i+1).padStart(2,"0")}</span><h3>{service}</h3></div>)}
+     {[["⚙","Car Servicing & Maintenance"],["♧","Car Washing (Exterior & Interior)"],["◉","Tyre Replacement & Tyre Services"],["ϟ","Battery Replacement & Checkup"],["✧","Car Polishing & Detailing"],["＋","Other Automotive Requirements"]].map(([symbol,service])=><div key={service} style={{display:"flex",alignItems:"center",gap:14,padding:"18px",border:"1px solid rgba(218,181,111,.35)",borderRadius:12,background:"rgba(12,24,43,.75)"}}><span aria-hidden="true" style={{fontSize:28,color:"#e8c98c",minWidth:32,textAlign:"center"}}>{symbol}</span><h3 style={{fontSize:16,margin:0,lineHeight:1.4}}>{service}</h3></div>)}
     </div>
     <div className="kz-finance-bottom">
      <div className="kz-finance-actions"><a className="kz-finance-primary" href="https://wa.me/96878967229?text=Hello%20K%26Z%2C%20I%20would%20like%20to%20book%20doorstep%20car%20care.">BOOK VIA WHATSAPP <span>↗</span></a></div>
@@ -90,5 +90,6 @@ export default function Home(){
    </div>
   </section>
 
+  <div className="container" style={{display:"flex",justifyContent:"flex-end",paddingBlock:"12px"}}><Link href="/admin/cars" aria-label="Open K&Z owner car dashboard" style={{display:"inline-flex",alignItems:"center",gap:8,padding:"8px 12px",border:"1px solid #b99a60",borderRadius:8,color:"#e8c98c",fontSize:11,textDecoration:"none"}}>▦ OWNER DASHBOARD</Link></div>
  </main>
 }
