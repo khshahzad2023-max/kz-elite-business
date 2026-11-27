@@ -11,7 +11,7 @@ export default function Home(){
     <div className="kz-brand-copy">
      <h1>K&amp;Z<br/><em>ELITE BUSINESS</em></h1>
      <p>ONE NAME • MANY SOLUTIONS</p>
-     <div className="kz-home-hero-actions"><a href="#who-we-are">DISCOVER OUR STORY <span>↓</span></a><Link href="/cars" className="kz-home-hero-secondary">EXPLORE CARS ↗</Link><Link href="/sold-cars" className="kz-home-hero-secondary">SOLD CARS ↗</Link></div>
+     <div className="kz-home-hero-actions"><a href="#doorstep-car-care">DOORSTEP CAR CARE <span>↓</span></a><Link href="/cars" className="kz-home-hero-secondary">EXPLORE CARS ↗</Link><Link href="/sold-cars" className="kz-home-hero-secondary">SOLD CARS ↗</Link></div>
     </div>
     <div className="kz-brand-mark"><img src="/kz-hero-logo-transparent.png" alt="K&Z ELITE BUSINESS"/></div>
    </div>
