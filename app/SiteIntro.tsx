@@ -9,8 +9,6 @@ function localFestival(date: Date): string {
     return [p.find(v=>v.type==="month")?.value,p.find(v=>v.type==="day")?.value];
   };
   const [m,d]=parts("gregory").map(Number);
-  // Temporary visual test, expires automatically at midnight Oman time.
-  if(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Muscat",year:"numeric",month:"2-digit",day:"2-digit"}).format(date)==="2026-11-28") events.push("Eid Mubarak","Happy Diwali");
   if(m===11 && (d===20||d===21)) events.push(d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day");
   if(m===1 && d===1) events.push("Happy New Year");
   if(m===12 && d===25) events.push("Merry Christmas");
