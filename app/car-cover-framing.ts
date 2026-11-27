@@ -23,8 +23,6 @@ export function getCarCoverImageStyle(car: CarCoverFraming): CSSProperties {
   const y = clamp(car.cover_y, 50, 0, 100);
 
   return {
-    width: "100%",
-    height: "100%",
     objectFit: "cover",
     objectPosition: `${x}% ${y}%`,
     // 80% means the minimum cover crop, never a shrunken image with blank edges.
