@@ -22,6 +22,17 @@ export function getCarCoverImageStyle(car: CarCoverFraming): CSSProperties {
   const x = clamp(car.cover_x, 50, 0, 100);
   const y = clamp(car.cover_y, 50, 0, 100);
 
+  // Fit the entire original at minimum zoom; allow independent panning even there.
+  if (zoom < 100) {
+    const scale = 1 + (zoom - 80) / 100;
+    return {
+      position: "absolute", width: "100%", height: "100%", left: 0, top: 0,
+      objectFit: "contain", objectPosition: "center",
+      transform: `translate(${(50 - x) * 0.4}%, ${(50 - y) * 0.4}%) scale(${scale})`,
+      transformOrigin: "center",
+    };
+  }
+
   return {
     objectFit: "cover",
     objectPosition: `${x}% ${y}%`,
