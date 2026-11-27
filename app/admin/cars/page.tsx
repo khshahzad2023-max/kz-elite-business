@@ -18,6 +18,9 @@ export default function AdminCars() {
  const [configured,setConfigured]=useState(true);
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
+ const [showPassword,setShowPassword]=useState(false);
+ const [rememberLogin,setRememberLogin]=useState(false);
+ useEffect(()=>{try{const saved=localStorage.getItem("kz_owner_email");if(saved){setEmail(saved);setRememberLogin(true);}}catch{}},[]);
  const [cars,setCars]=useState<Car[]>([]);
  const [inventoryQuery,setInventoryQuery]=useState("");
  const [inventoryStatus,setInventoryStatus]=useState("all");
@@ -101,10 +104,11 @@ export default function AdminCars() {
  async function login(e: React.FormEvent) {
   e.preventDefault();setBusy(true);setMessage("");
   try {
-   const res=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+   const res=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,rememberLogin})});
    const payload=await res.json().catch(()=>({}));
    if(!res.ok){setMessage(payload.error || "Login failed (HTTP "+res.status+")");return;}
-   setPassword("");
+   try{if(rememberLogin)localStorage.setItem("kz_owner_email",email);else localStorage.removeItem("kz_owner_email");}catch{}
+   setPassword("");setShowPassword(false);
    await load();
   } catch {
    setMessage("Could not connect to the login server. Refresh the page and try again.");
@@ -203,7 +207,9 @@ export default function AdminCars() {
     <form onSubmit={login} style={{maxWidth:440,display:"grid",gap:14,padding:24,border:"1px solid #304057",borderRadius:14}}>
      <h2>Owner Login</h2>
      <label style={labelStyle}>Admin email<input style={inputStyle} type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="username"/></label>
-     <label style={labelStyle}>Password<input style={inputStyle} type="password" value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/></label>
+     <label style={labelStyle}>Password<input style={inputStyle} type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/></label>
+     <button type="button" aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)} style={{...inputStyle,cursor:"pointer"}}>{showPassword?"Hide Password":"Show Password"}</button>
+     <label style={{display:"flex",alignItems:"center",gap:9}}><input type="checkbox" checked={rememberLogin} onChange={e=>setRememberLogin(e.target.checked)}/>Remember Login on this device</label>
      <button type="submit" disabled={busy} style={{...inputStyle,background:"#d6aa52",color:"#07111f",fontWeight:700,cursor:"pointer"}}>{busy?"Signing in...":"Sign in"}</button>
      {message&&<p role="alert" style={{margin:0,padding:12,background:"#45212d",color:"#ffe1a4",border:"1px solid #b66e76",borderRadius:8}}>{message}</p>}
     </form> :
