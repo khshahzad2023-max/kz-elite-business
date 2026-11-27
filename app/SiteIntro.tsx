@@ -97,15 +97,22 @@ export default function SiteIntro(){
   if (pathname !== initialPath.current) navigated.current = true;
   const quick = navigated.current || pathname !== "/";
   const festive = !quick && !!greeting;
+  const today = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",month:"numeric",day:"numeric"}).format(new Date());
+  const cards = today==="11/28" ? [
+    {flag:"🇦🇱",name:"Albania",occasion:"Happy Independence Day"},
+    {flag:"🇲🇷",name:"Mauritania",occasion:"Happy Independence Day"},
+    {flag:"🇹🇱",name:"Timor-Leste",occasion:"Happy Independence Proclamation Day"}
+  ] : greeting.split(" | ").flatMap(v=>v.split(" • ")).filter(Boolean).map(v=>({flag:"",name:v,occasion:""}));
   const national = /National Day|Independence Day|Republic Day|Pakistan Day/.test(greeting);
   const islamic = /Eid|Ramadan|Islamic|Mawlid|Miraj/.test(greeting);
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
   const symbols = islamic ? ["☾","✦","⋆"] : christmas ? ["❄","✦","❄"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["✧","✺","✦"] : ["✦","✧","⋆"];
-  return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {background: `radial-gradient(ellipse at 50% 55%, ${accent}35, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
+  return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:"7s",background: `radial-gradient(ellipse at 50% 55%, ${accent}35, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
-    <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span>{!quick && greeting && <div style={{marginTop:20,color:accent,fontSize:greeting.length>85?"clamp(13px,2.5vw,19px)":"clamp(18px,4vw,30px)",fontWeight:700,textAlign:"center",padding:"0 16px",textShadow:"0 0 24px #d4af3755"}}>✦ {greeting} ✦</div>}</div>
+    <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span>/div>
     {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%3]}</span>)}</div>}
+    {festive && <div style={{position:"absolute",inset:0,zIndex:5,pointerEvents:"none"}}>{cards.map((c,i)=><div key={i} style={{position:"absolute",...(i%2===0?{left:"4%"}:{right:"4%"}),...(i<2?{top:"8%"}:{bottom:"8%"}),width:"min(40%,240px)",textAlign:"center",color:"#fff",padding:"8px 4px",background:"#07121e99",border:"1px solid #e5c16e66",borderRadius:12}}><div style={{fontSize:"clamp(36px,8vw,76px)",lineHeight:1.2}}>{c.flag}</div><strong style={{display:"block",fontSize:"clamp(14px,3vw,24px)",color:"#e5c16e"}}>{c.name}</strong><div style={{fontSize:"clamp(12px,2.5vw,17px)",lineHeight:1.3}}>{c.occasion}</div></div>)}</div>}
     <div className="intro-floor"/><div className="intro-shine"/>
   </div>
 }
