@@ -9,6 +9,8 @@ function localFestival(date: Date): string {
     return [p.find(v=>v.type==="month")?.value,p.find(v=>v.type==="day")?.value];
   };
   const [m,d]=parts("gregory").map(Number);
+  // Temporary visual test, expires automatically at midnight Oman time.
+  if(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Muscat",year:"numeric",month:"2-digit",day:"2-digit"}).format(date)==="2026-11-28") events.push("Eid Mubarak","Happy Diwali");
   if(m===11 && (d===20||d===21)) events.push(d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day");
   if(m===1 && d===1) events.push("Happy New Year");
   if(m===12 && d===25) events.push("Merry Christmas");
@@ -129,11 +131,11 @@ export default function SiteIntro(){
   const islamic = /Eid|Ramadan|Islamic|Mawlid|Miraj/.test(greeting);
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
-  const symbols = islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
+  const symbols = islamic && greeting.includes("Diwali") ? ["☾","🪔","🏮","✦"] : islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
   return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
     <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span></div>
-    {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%3]}</span>)}</div>}
+    {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%symbols.length]}</span>)}</div>}
     {festive && <div style={{position:"absolute",inset:0,zIndex:5,pointerEvents:"none"}}>{visibleCards.map((c,i)=><div key={i} style={{position:"absolute",...(i%2===0?{left:"4%"}:{right:"4%"}),...(i<2?{top:"8%"}:{bottom:"8%"}),width:"min(40%,240px)",textAlign:"center",color:"#fff",padding:"8px 4px",background:"#07121e99",border:"1px solid #e5c16e66",borderRadius:12}}><div style={{fontSize:"clamp(36px,8vw,76px)",lineHeight:1.2}}>{c.flag && <img src={`https://flagcdn.com/w160/${c.flag}.png`} alt={`${c.name} flag`} style={{width:"clamp(48px,10vw,100px)",height:"auto",display:"block",margin:"0 auto 6px",borderRadius:3}}/>}</div><strong style={{display:"block",fontSize:"clamp(14px,3vw,24px)",color:"#e5c16e"}}>{c.name}</strong><div style={{fontSize:"clamp(12px,2.5vw,17px)",lineHeight:1.3}}>{c.occasion}</div></div>)}</div>}
     <div className="intro-floor"/><div className="intro-shine"/>
   </div>
