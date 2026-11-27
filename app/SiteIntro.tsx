@@ -3,26 +3,27 @@ import { usePathname } from "next/navigation";
 import { useRef, useEffect, useState } from "react";
 
 function localFestival(date: Date): string {
+  const events:string[]=[];
   const parts = (calendar: string) => {
     const p = new Intl.DateTimeFormat("en-US", {calendar,timeZone:"Asia/Muscat",month:"numeric",day:"numeric"}).formatToParts(date);
     return [p.find(v=>v.type==="month")?.value,p.find(v=>v.type==="day")?.value];
   };
   const [m,d]=parts("gregory").map(Number);
-  if(m===11 && (d===20||d===21)) return d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day";
-  if(m===1 && d===1) return "Happy New Year";
-  if(m===12 && d===25) return "Merry Christmas";
-  if(m===8 && d===14) return "Happy Pakistan Independence Day";
-  if(m===8 && d===15) return "Happy India Independence Day";
-  if(m===9 && d===23) return "Happy Saudi National Day";
-  if(m===12 && d===16) return "Happy Bahrain National Day";
-  if(m===12 && d===18) return "Happy Qatar National Day";
-  if(m===2 && d===25) return "Happy Kuwait National Day";
-  if(m===1 && d===26) return "Happy India Republic Day";
-  if(m===3 && d===23) return "Happy Pakistan Day";
-  if(m===3 && d===8) return "International Women's Day";
-  if(m===6 && d===5) return "World Environment Day";
-  if(m===5 && d===1) return "International Workers' Day";
-  if(m===10 && d===17) return "Omani Women's Day";
+  if(m===11 && (d===20||d===21)) events.push(d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day");
+  if(m===1 && d===1) events.push("Happy New Year");
+  if(m===12 && d===25) events.push("Merry Christmas");
+  if(m===8 && d===14) events.push("Happy Pakistan Independence Day");
+  if(m===8 && d===15) events.push("Happy India Independence Day");
+  if(m===9 && d===23) events.push("Happy Saudi National Day");
+  if(m===12 && d===16) events.push("Happy Bahrain National Day");
+  if(m===12 && d===18) events.push("Happy Qatar National Day");
+  if(m===2 && d===25) events.push("Happy Kuwait National Day");
+  if(m===1 && d===26) events.push("Happy India Republic Day");
+  if(m===3 && d===23) events.push("Happy Pakistan Day");
+  if(m===3 && d===8) events.push("International Women's Day");
+  if(m===6 && d===5) events.push("World Environment Day");
+  if(m===5 && d===1) events.push("International Workers' Day");
+  if(m===10 && d===17) events.push("Omani Women's Day");
   const asianDays:Record<string,string>={
     "1-4":"Myanmar Independence Day","2-4":"Sri Lanka Independence Day",
     "2-11":"Iran National Day","2-23":"Japan National Day • Brunei National Day",
@@ -43,20 +44,20 @@ function localFestival(date: Date): string {
     "11-22":"Lebanon Independence Day","11-28":"Timor-Leste Independence Proclamation Day",
     "12-5":"Thailand National Day","12-17":"Bhutan National Day"
   };
-  if(m===12 && d===2) return "Happy UAE National Day • Laos National Day";
-  if(asianDays[m+"-"+d]) return asianDays[m+"-"+d];
+  if(m===12 && d===2) events.push("Happy UAE National Day • Laos National Day");
+  if(asianDays[m+"-"+d]) events.push(asianDays[m+"-"+d]);
   const [hm,hd]=parts("islamic-umalqura").map(Number);
-  if(hm===10 && hd<=3) return "Eid Mubarak";
-  if(hm===12 && hd>=10 && hd<=12) return "Eid Mubarak";
-  if(hm===1 && hd===1) return "Islamic New Year";
-  if(hm===3 && hd===12) return "Mawlid Al Nabi";
-  if(hm===7 && hd===27) return "Isra and Miraj";
-  if(hm===9) return "Ramadan Kareem";
+  if(hm===10 && hd<=3) events.push("Eid Mubarak");
+  if(hm===12 && hd>=10 && hd<=12) events.push("Eid Mubarak");
+  if(hm===1 && hd===1) events.push("Islamic New Year");
+  if(hm===3 && hd===12) events.push("Mawlid Al Nabi");
+  if(hm===7 && hd===27) events.push("Isra and Miraj");
+  if(hm===9) events.push("Ramadan Kareem");
   const [cm,cd]=parts("chinese").map(Number);
-  if(cm===1 && cd===1) return "Happy Lunar New Year";
+  if(cm===1 && cd===1) events.push("Happy Lunar New Year");
   const year=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",year:"numeric"}).format(date));
   const diwali:Record<number,string>={2026:"11-8",2027:"10-29",2028:"10-17",2029:"11-5",2030:"10-26"};
-  if(diwali[year]===m+"-"+d) return "Happy Diwali";
+  if(diwali[year]===m+"-"+d) events.push("Happy Diwali");
   const globalDays:Record<string,string>={
     "1-24":"International Day of Education",
     "3-20":"International Day of Happiness",
@@ -77,7 +78,8 @@ function localFestival(date: Date): string {
     "12-3":"International Day of Persons with Disabilities",
     "12-10":"Human Rights Day"
   };
-  return globalDays[m+"-"+d] || "";
+  if(globalDays[m+"-"+d]) events.push(globalDays[m+"-"+d]);
+  return [...new Set(events.flatMap(v=>v.split(" • ")).map(v=>v.replace("World Children’s Day","World Children\'s Day")))].join(" • ");
 }
 
 const worldNationalDays:Record<string,string[]> = {"1-1":["Cuba","Haiti","Sudan","Slovakia"],"1-26":["Australia"],"1-31":["Nauru"],"2-6":["New Zealand"],"2-7":["Grenada"],"2-15":["Serbia"],"2-16":["Lithuania"],"2-17":["Kosovo"],"2-18":["Gambia"],"2-22":["Saint Lucia"],"2-23":["Guyana"],"2-24":["Estonia"],"2-27":["Dominican Republic"],"3-3":["Bulgaria"],"3-6":["Ghana"],"3-12":["Mauritius"],"3-17":["Ireland"],"3-20":["Tunisia"],"3-21":["Namibia"],"3-25":["Greece"],"4-4":["Senegal"],"4-18":["Zimbabwe"],"4-26":["Tanzania"],"4-27":["Netherlands","South Africa","Sierra Leone","Togo"],"5-1":["Marshall Islands"],"5-3":["Poland"],"5-8":["Vatican City"],"5-15":["Paraguay"],"5-17":["Norway"],"5-20":["Cameroon"],"5-24":["Eritrea"],"5-25":["Argentina"],"5-28":["Ethiopia"],"5-30":["Croatia"],"6-1":["Samoa"],"6-2":["Italy"],"6-4":["Tonga"],"6-5":["Denmark"],"6-6":["Sweden"],"6-10":["Portugal"],"6-17":["Iceland"],"6-23":["Luxembourg"],"6-25":["Slovenia","Mozambique"],"6-26":["Madagascar"],"6-27":["Djibouti"],"6-29":["Seychelles"],"6-30":["DR Congo"],"7-1":["Canada","Burundi","Rwanda","Somalia"],"7-3":["Belarus"],"7-4":["United States"],"7-5":["Cabo Verde","Venezuela"],"7-6":["Comoros","Malawi"],"7-7":["Solomon Islands"],"7-9":["Palau","South Sudan"],"7-10":["Bahamas"],"7-12":["Kiribati","São Tomé and Príncipe"],"7-13":["Montenegro"],"7-14":["France"],"7-20":["Colombia"],"7-21":["Belgium"],"7-23":["Egypt"],"7-26":["Liberia","Maldives"],"7-28":["Peru"],"7-30":["Vanuatu","Morocco"],"8-1":["Benin","Switzerland"],"8-6":["Bolivia","Jamaica"],"8-7":["Côte d’Ivoire"],"8-10":["Ecuador"],"8-11":["Chad"],"8-15":["Liechtenstein","Republic of the Congo"],"8-17":["Gabon"],"8-24":["Ukraine"],"8-25":["Uruguay"],"8-27":["Moldova"],"8-31":["Trinidad and Tobago"],"9-3":["San Marino"],"9-6":["Eswatini"],"9-7":["Brazil"],"9-8":["Andorra","North Macedonia"],"9-15":["Costa Rica","El Salvador","Guatemala","Honduras","Nicaragua"],"9-16":["Mexico","Papua New Guinea"],"9-18":["Chile"],"9-19":["Saint Kitts and Nevis"],"9-21":["Belize","Malta"],"9-22":["Mali"],"9-24":["Guinea-Bissau"],"9-30":["Botswana"],"10-1":["Nigeria","Tuvalu"],"10-2":["Guinea"],"10-3":["Germany"],"10-4":["Lesotho"],"10-9":["Uganda"],"10-10":["Fiji"],"10-12":["Spain","Equatorial Guinea"],"10-23":["Hungary"],"10-24":["Zambia"],"10-26":["Austria"],"10-27":["Saint Vincent and the Grenadines"],"10-28":["Czechia"],"11-1":["Algeria","Antigua and Barbuda"],"11-3":["Dominica","Panama","Micronesia"],"11-4":["Tonga"],"11-11":["Angola","Poland"],"11-18":["Latvia"],"11-19":["Monaco"],"11-25":["Suriname","Bosnia and Herzegovina"],"11-28":["Albania","Mauritania"],"11-30":["Barbados"],"12-1":["Romania","Central African Republic"],"12-6":["Finland"],"12-11":["Burkina Faso"],"12-12":["Kenya"],"12-18":["Niger"],"12-24":["Libya"]};
@@ -127,7 +129,7 @@ export default function SiteIntro(){
   const islamic = /Eid|Ramadan|Islamic|Mawlid|Miraj/.test(greeting);
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
-  const symbols = islamic ? ["☾","✦","⋆"] : christmas ? ["❄","✦","❄"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["✧","✺","✦"] : ["✦","✧","⋆"];
+  const symbols = islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
   return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
     <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span></div>
