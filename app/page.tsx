@@ -61,6 +61,23 @@ export default function Home(){
    </div>
   </section>
 
+  <section id="doorstep-car-care" className="section kz-finance-premium">
+   <div className="container kz-finance-container">
+    <div className="kz-finance-copy">
+     <div className="kz-finance-eyebrow"><span/>DOORSTEP CAR CARE SOLUTIONS</div>
+     <h2>Too Busy to Service Your Car?<br/><em>We've Got You Covered!</em></h2>
+     <p className="kz-finance-lead">We pick up your car, take care of the required service and deliver it back to you.</p>
+    </div>
+    <div className="kz-finance-steps">
+     {["Car Servicing & Maintenance","Car Washing (Exterior & Interior)","Tyre Replacement & Tyre Services","Battery Replacement & Checkup","Car Polishing & Detailing","Other Automotive Requirements"].map((service,i)=><div className="kz-finance-step" key={service}><span>{String(i+1).padStart(2,"0")}</span><h3>{service}</h3></div>)}
+    </div>
+    <div className="kz-finance-bottom">
+     <div className="kz-finance-actions"><a className="kz-finance-primary" href="https://wa.me/96878967229?text=Hello%20K%26Z%2C%20I%20would%20like%20to%20book%20doorstep%20car%20care.">BOOK VIA WHATSAPP <span>↗</span></a></div>
+     <div className="kz-finance-disclosure" role="note"><span className="kz-finance-info" aria-hidden="true">ⓘ</span><div><strong>IMPORTANT</strong><p>Pick-up and drop-off service charges will be applicable separately and may vary depending on location.</p></div></div>
+    </div>
+   </div>
+  </section>
+
   <section id="who-we-are" className="kz-who-section">
    <div className="container kz-who-layout">
     <div className="kz-who-title"><small>WHO WE ARE</small><h2>Built from one<br/>shared vision.</h2></div>
