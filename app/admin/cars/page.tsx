@@ -36,6 +36,7 @@ export default function AdminCars() {
  const [message,setMessage]=useState("");
 
  async function load() {
+  try {
   const session=await fetch("/api/admin/session",{cache:"no-store"}).then(r=>r.json());
   setConfigured(session.configured);setReady(session.authenticated);
   if(session.authenticated) {
@@ -43,9 +44,10 @@ export default function AdminCars() {
    if(res.ok) setCars(await res.json());
    else { const detail=await res.json().catch(()=>({}));setMessage("Inventory load failed (HTTP "+res.status+"): "+(detail.message||detail.error||detail.code||"Database request failed")); }
   }
+  } catch {setMessage("Could not connect to the dashboard. Please refresh and try again.");}
  }
  useEffect(()=>{void load()},[]);
- useEffect(()=>{if(!ready)return;const interval=window.setInterval(()=>{void fetch("/api/admin/session",{cache:"no-store"})},20*60*1000);return()=>window.clearInterval(interval)},[ready]);
+ useEffect(()=>{if(!ready)return;const interval=window.setInterval(()=>{void fetch("/api/admin/session",{cache:"no-store"}).then(async r=>{if(!r.ok)throw Error("Session check failed");const session=await r.json();if(!session.authenticated)setMessage("Session expired. Save your work after signing in again.");}).catch(()=>setMessage("Connection interrupted. Please check your connection before saving."))},20*60*1000);return()=>window.clearInterval(interval)},[ready]);
  function movePhoto(index:number,direction:number,kind:"new"|"saved") {
   const next=index+direction;
   if(kind==="new")setPhotos(current=>{if(next<0||next>=current.length)return current;const items=[...current];[items[index],items[next]]=[items[next],items[index]];return items;});
