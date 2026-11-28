@@ -11,6 +11,7 @@ function localFestival(date: Date): string {
   const [m,d]=parts("gregory").map(Number);
   if(m===11 && (d===20||d===21)) events.push(d===20 ? "Happy Oman National Day • World Children’s Day" : "Happy Oman National Day");
   if(m===1 && d===1) events.push("Happy New Year");
+  if(m===1 && d===11) events.push("Oman Sultan’s Accession Day");
   if(m===12 && d===25) events.push("Merry Christmas");
   if(m===8 && d===14) events.push("Happy Pakistan Independence Day");
   if(m===8 && d===15) events.push("Happy India Independence Day");
@@ -125,12 +126,13 @@ export default function SiteIntro(){
   const [slide,setSlide]=useState(0);
   useEffect(()=>{setSlide(0);if(cards.length<=4)return;const t=setInterval(()=>setSlide(v=>(v+1)%Math.ceil(cards.length/4)),3500);return()=>clearInterval(t);},[greeting,cards.length]);
   const visibleCards=cards.slice(slide*4,slide*4+4);
-  const national = /National Day|Independence Day|Republic Day|Pakistan Day/.test(greeting);
+  const festiveDuration=Math.max(7,Math.ceil(cards.length/4)*3.5+0.5);
+  const national = /National Day|Independence Day|Independence Proclamation Day|Republic Day|Pakistan Day|Accession Day/.test(greeting);
   const islamic = /Eid|Ramadan|Islamic|Mawlid|Miraj/.test(greeting);
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
   const symbols = islamic && greeting.includes("Diwali") ? ["☾","🪔","🏮","✦"] : islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
-  return <div key={pathname} className={"site-intro-css"+(festive?" kz-intro-festive":"")} style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
+  return <div key={pathname} className={"site-intro-css"+(festive?" kz-intro-festive":"")} style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:`${festiveDuration}s`,backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
     <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span></div>
     {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzGreetingFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}} @media(prefers-reduced-motion:reduce){.kz-greeting-float{animation:none!important}} @keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%symbols.length]}</span>)}</div>}
