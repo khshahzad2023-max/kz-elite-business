@@ -146,3 +146,5 @@
 .kz-category-count{font-size:11px;line-height:1.4;padding:1px 7px;border-radius:999px;background:rgba(204,219,237,.17)}
 .kz-category-filter.is-active .kz-category-count{background:rgba(8,26,43,.14)}
 @media(max-width:650px){.kz-category-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 10px;scroll-snap-type:x proximity}.kz-category-filter{flex:0 0 auto;scroll-snap-align:start}}
+
+@media (min-width:1024px){.kz-car-card-fact dt,.kz-car-card-price>span,.kz-card-finance-space .kz-car-finance-badge,.kz-dashboard-stats span,.kz-dashboard-kicker,.kz-dashboard-section-heading span,.kz-cover-editor-controls small,.kz-recovery-grid span,.kz-category-count{font-size:13px}}
