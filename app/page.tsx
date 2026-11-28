@@ -4,6 +4,8 @@ import Image from "next/image";
 
 export default function Home(){
  return <main className="kz-home-v3">
+  <link rel="preload" as="image" href="/_next/image?url=%2Fmutrah-evening-hero.png&w=828&q=75" media="(max-width: 760px) and (orientation: portrait)" fetchPriority="high" />
+  <link rel="preload" as="image" href="/_next/image?url=%2Fmutrah-evening-hero.png&w=1920&q=75" media="not all and (max-width: 760px) and (orientation: portrait)" fetchPriority="high" />
 
   <section className="kz-brand-opening kz-intro-v4">
    <div className="kz-muscat-bg" aria-hidden="true"/>
