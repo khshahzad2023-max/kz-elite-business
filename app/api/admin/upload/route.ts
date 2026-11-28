@@ -8,6 +8,8 @@ export async function POST(req: Request) {
   const files = form.getAll("photos");
   if (!files.length || files.length > 15 || files.some(x => !(x instanceof File)))
     return errorResponse("Select 1 to 15 photos.");
+  const allowedTypes = new Set(["image/jpeg","image/png","image/webp"]);
+  if (files.some(item => !(item instanceof File) || !allowedTypes.has(item.type) || item.size === 0 || item.size > 8 * 1024 * 1024)) return errorResponse("Only JPEG/PNG/WebP images up to 8 MB each.");
   const urls: string[] = [];
   for (const item of files) {
     const file = item as File;
