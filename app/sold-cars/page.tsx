@@ -41,7 +41,7 @@ export default async function SoldCarsPage() {
     <section className="page-hero sold-page-hero">
       <div className="container">
         <div className="eyebrow">OUR SALES RECORD</div>
-        <h1>Successfully <span className="gold">Sold Cars</span></h1>
+        <h1>Our <span className="gold">Sold Vehicles</span></h1>
         <p className="lead">Explore vehicles sold with K&Z ELITE BUSINESS. Genuine deals, lasting relationships.</p>
         <div className="actions">
           <Link className="btn btn-primary" href="/cars">Browse Available Cars</Link>
@@ -52,7 +52,7 @@ export default async function SoldCarsPage() {
     <section className="section" aria-label="Sold cars collection">
       <div className="container">
         <div className="eyebrow">K&Z ELITE BUSINESS</div>
-        <h2 className="kz-sold-group-title">Our Sold Collection</h2>
+        <h2 className="kz-sold-group-title">Sold Vehicle Collection</h2>
         <p>{all.length} cars showcased</p>
         <div className="kz-sold-grid">{all.map((car,i)=><SoldCarCard key={car.name+car.year+i} car={car} />)}</div>
       </div>
