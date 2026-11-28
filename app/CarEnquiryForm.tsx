@@ -28,6 +28,7 @@ export default function CarEnquiryForm({ type }: { type: EnquiryType }) {
       "Location: " + get("location"),
       "Car / Enquiry Details: " + get("details"),
     ].filter(Boolean).join("\n");
+    (window as Window & {gtag?: (...args: unknown[]) => void}).gtag?.("event", "whatsapp_enquiry_intent", { enquiry_type: type, contact_method: "whatsapp", page_path: window.location.pathname });
     window.location.assign("https://api.whatsapp.com/send?phone=" + number + "&text=" + encodeURIComponent(message));
   }
 
