@@ -60,7 +60,7 @@ export default function DashboardCars() {
     const minYear = year ? Number(year) : 0;
     const selection = available.filter(car =>
       (category === "all" || bodyCategory(car.body_type) === category) &&
-      (!q || [car.title, car.specs, car.location, car.mileage, car.origin_specs, car.engine, car.transmission].some(field => String(field || "").toLocaleLowerCase().includes(q))) &&
+      (!q || q.split(/\s+/).every(term => [car.title, car.make, car.model, car.specs, car.location, car.mileage, car.origin_specs, car.engine, car.transmission].join(" ").toLocaleLowerCase().includes(term))) &&
       (car.year >= minYear) &&
       (!price || (car.price !== null && Number(car.price) <= maxPrice))
     );
