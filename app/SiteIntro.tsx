@@ -48,12 +48,9 @@ function localFestival(date: Date): string {
   if(m===12 && d===2) events.push("Happy UAE National Day • Laos National Day");
   if(asianDays[m+"-"+d]) events.push(asianDays[m+"-"+d]);
   const [hm,hd]=parts("islamic-umalqura").map(Number);
-  if(hm===10 && hd<=3) events.push("Eid Mubarak");
-  if(hm===12 && hd>=10 && hd<=12) events.push("Eid Mubarak");
   if(hm===1 && hd===1) events.push("Islamic New Year");
   if(hm===3 && hd===12) events.push("Mawlid Al Nabi");
   if(hm===7 && hd===27) events.push("Isra and Miraj");
-  if(hm===9) events.push("Ramadan Kareem");
   const [cm,cd]=parts("chinese").map(Number);
   if(cm===1 && cd===1) events.push("Happy Lunar New Year");
   const year=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",year:"numeric"}).format(date));
