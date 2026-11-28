@@ -912,7 +912,7 @@ html,body{max-width:100%;overflow-x:hidden}
  background:
  linear-gradient(90deg,rgba(1,6,11,.52) 0%,rgba(1,6,11,.33) 47%,rgba(1,6,11,.24) 100%),
  linear-gradient(180deg,rgba(1,6,11,.26) 0%,rgba(2,7,12,.37) 55%,rgba(2,7,12,.68) 100%),
- url('/mutrah-evening-hero.png') center/cover no-repeat;
+ url('/_next/image?url=%2Fmutrah-evening-hero.png&w=1920&q=75') center/cover no-repeat;
  filter:saturate(.85) brightness(.76) contrast(1.05);
 }
 .kz-intro-v4 .kz-muscat-bg:before{display:none}
@@ -938,7 +938,7 @@ html,body{max-width:100%;overflow-x:hidden}
   background:
   linear-gradient(90deg,rgba(1,6,11,.60),rgba(1,6,11,.26)),
   linear-gradient(180deg,rgba(1,6,11,.14),rgba(2,7,12,.64)),
-  url('/mutrah-evening-hero.png') 61% center/cover no-repeat;
+  url('/_next/image?url=%2Fmutrah-evening-hero.png&w=828&q=75') 61% center/cover no-repeat;
   filter:saturate(.85) brightness(.79) contrast(1.05);transform:none;opacity:1;
  }
  .kz-home-v3 .kz-intro-v4 .kz-brand-split{width:calc(100% - 40px);height:100%;margin:0 auto;padding:22px 0 42px;display:flex;align-items:flex-start;justify-content:center}
