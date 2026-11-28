@@ -33,6 +33,18 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
           gtag("js", new Date());
           gtag("config", "G-VGTEMG48H9");
         `}</Script>
+        <Script id="mobile-menu-close" strategy="afterInteractive">{`
+          document.addEventListener("click", function(event) {
+            var menu = document.querySelector(".kz-mobile-menu[open]");
+            if (!menu || !(event.target instanceof Element)) return;
+            if (event.target.closest(".kz-mobile-menu-links a") || !menu.contains(event.target)) menu.removeAttribute("open");
+          });
+          document.addEventListener("keydown", function(event) {
+            if (event.key !== "Escape") return;
+            var menu = document.querySelector(".kz-mobile-menu[open]");
+            if (menu) { menu.removeAttribute("open"); menu.querySelector("summary")?.focus(); }
+          });
+        `}</Script>
         <ContactAnalytics />
         <SiteIntro />
         <header className="header">
