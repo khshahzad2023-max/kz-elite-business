@@ -4,18 +4,19 @@ import { randomUUID } from "node:crypto";
 
 export async function POST(req: Request) {
   if (!(await requireAdmin())) return errorResponse("Unauthorized", 401);
-  const form = await req.formData();
+  const form = await req.formData().catch(()=>null);
+  if (!form) return errorResponse("Invalid photo upload request.");
   const files = form.getAll("photos");
-  if (!files.length || files.length > 15 || files.some(x => !(x instanceof File)))
-    return errorResponse("Select 1 to 15 photos.");
+  if (!files.length || files.length > 1 || files.some(x => !(x instanceof File)))
+    return errorResponse("Upload one photo per request.");
   const allowedTypes = new Set(["image/jpeg","image/png","image/webp"]);
-  if (files.some(item => !(item instanceof File) || !allowedTypes.has(item.type) || item.size === 0 || item.size > 8 * 1024 * 1024)) return errorResponse("Only JPEG/PNG/WebP images up to 8 MB each.");
+  if (files.some(item => !(item instanceof File) || !allowedTypes.has(item.type) || item.size === 0 || item.size > 3 * 1024 * 1024)) return errorResponse("Only JPEG/PNG/WebP images up to 3 MB each.");
   const urls: string[] = [];
   for (const item of files) {
     const file = item as File;
     const extensions: Record<string,string> = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
     const ext = extensions[file.type];
-    if (!ext || file.size > 8 * 1024 * 1024 || file.size === 0) return errorResponse("Only JPEG/PNG/WebP images up to 8 MB each.");
+    if (!ext || file.size > 3 * 1024 * 1024 || file.size === 0) return errorResponse("Only JPEG/PNG/WebP images up to 3 MB each.");
     const key = randomUUID() + ext;
     const res = await fetch(process.env.SUPABASE_URL! + "/storage/v1/object/kz-car-photos/" + key, {
       method: "POST",
