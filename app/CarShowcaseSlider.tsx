@@ -10,6 +10,6 @@ export default function CarShowcaseSlider(){
   return ()=>{window.clearInterval(interval);};
  },[]);
  return <div className="kz-car-slides" aria-hidden="true">
-  {cars.map((src,i)=><img key={src} src={src} alt="" className={"kz-car-slide"+(active===i?" is-active":"")} loading={i===0?"eager":"lazy"}/>)}
+  {cars.map((src,i)=> (i===active || i===(active+1)%cars.length || i===(active+cars.length-1)%cars.length) && <img key={src} src={src} alt="" className={"kz-car-slide"+(active===i?" is-active":"")} loading={i===0?"eager":"lazy"}/>)}
  </div>;
 }
