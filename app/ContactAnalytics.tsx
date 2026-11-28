@@ -36,7 +36,7 @@ export default function ContactAnalytics() {
         } else if (url.href.startsWith(reviewUrl)) {
           eventName = "google_review_click";
           method = "google_review";
-        } else if (url.origin === window.location.origin && /^\/cars\/[^/]+\/?$/.test(url.pathname)) {
+        } else if (url.origin === window.location.origin && /^\/cars\/listing\/[^/]+\/?$/.test(url.pathname)) {
           eventName = "vehicle_detail_click";
           method = "listing";
           destination = url.pathname;
