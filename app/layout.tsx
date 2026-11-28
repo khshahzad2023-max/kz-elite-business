@@ -87,7 +87,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
                 <p>K&amp;Z ELITE BUSINESS helps customers buy, sell and find cars, with car finance enquiry assistance through independent providers — all from Muscat, Sultanate of Oman.</p>
               </div>
               <div>
-                <h4>Car Marketplace</h4>
+                <h3>Car Marketplace</h3>
                 <p><Link href="/cars">Buy Cars</Link><br/>
                 <Link href="/sell-your-car">Sell Your Car</Link><br/>
                 <Link href="/sold-cars">Sold Cars</Link><br/>
@@ -95,7 +95,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
                 <Link href="/finance-assistance">Finance Assistance</Link><br/><Link href="/#doorstep-car-care">Doorstep Car Care</Link></p>
               </div>
               <div>
-                <h4>Contact</h4>
+                <h3>Contact</h3>
                 <p>Muscat, Sultanate of Oman<br/>
                 <a href="tel:+96878967229">+968 78967229</a><br/>
                 <a href="tel:+96899248431">+968 99248431</a><br/>
@@ -104,11 +104,11 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
               </div>
             </div>
             <div className="kz-footer-links-group">
-              <h4>Follow &amp; Contact K&amp;Z</h4>
+              <h3>Follow &amp; Contact K&amp;Z</h3>
               <div className="kz-footer-social"><a href="https://www.instagram.com/kz_elite_business/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/share/1H4otouqhj/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.tiktok.com/@kz_elite_business" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://api.whatsapp.com/send?phone=96878967229" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
             </div>
             <div className="kz-footer-links-group kz-footer-marketplaces">
-              <h4>Car Listing Platforms</h4>
+              <h3>Car Listing Platforms</h3>
               <div className="kz-footer-marketplace-links">
                 <a href="https://sooq-cars.com/om/en/ready/cars" target="_blank" rel="noopener noreferrer">Sooq Cars ↗</a>
                 <a href="https://www.dubizzle.com.om/en/" target="_blank" rel="noopener noreferrer">Dubizzle Oman (OLX) ↗</a>
