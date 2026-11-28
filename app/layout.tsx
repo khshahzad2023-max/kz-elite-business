@@ -2,6 +2,7 @@
 import "./globals.css";
 import "./cars-marketplace.css";
 import Link from "next/link";
+import Image from "next/image";
 import Script from "next/script";
 import ContactDock from "./ContactDock";
 import ContactAnalytics from "./ContactAnalytics";
@@ -50,7 +51,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
         <header className="header">
           <div className="container navbar">
             <Link href="/" className="brand">
-              <img src="/kz-master-logo.png" alt="K&Z ELITE BUSINESS" />
+              <Image src="/kz-master-logo.png" alt="K&Z ELITE BUSINESS" width={80} height={80} sizes="(max-width: 900px) 54px, 80px" loading="eager" />
               <div className="brand-text">
                 <strong>K&Z ELITE BUSINESS</strong>
                 <span>ONE NAME • MANY SOLUTIONS</span>
@@ -78,7 +79,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
             <div className="footer-grid">
               <div>
                 <div className="brand">
-                  <img src="/kz-master-logo.png" alt="K&Z ELITE BUSINESS" />
+                  <Image src="/kz-master-logo.png" alt="K&Z ELITE BUSINESS" width={58} height={58} sizes="(max-width: 720px) 48px, 58px" />
                   <div className="brand-text">
                     <strong>K&Z ELITE BUSINESS</strong>
                     <span>ONE NAME • MANY SOLUTIONS</span>
