@@ -58,7 +58,7 @@ export default function ContactDock() {
           <div className="contact-location"><MapPin size={17} /> Muscat, Sultanate of Oman</div>
         </div>
         <div className="crystal-connect" aria-label="K&Z contact options">
-          <div className={`crystal-contact crystal-call ${callOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setCallOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setCallOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-call ${callOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setCallOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setCallOpen(false); }} onClick={(e)=>{if(callOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!callOpen ? <button type="button" aria-label="Open call contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setCallOpen(true);}}><><span className="crystal-letter">C</span>{!hasTappedCrystal && <span className="kz-crystal-first-tip" aria-hidden="true">Tap to Connect</span>}</></button> : (
               <span className="call-choice-panel">
                 <span className="call-choice-title call-choice-title-icon"><span className="call-crystal-logo"><Phone size={28} strokeWidth={2.4} /></span><span>CHOOSE A NUMBER</span></span>
@@ -67,7 +67,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-whatsapp ${whatsappOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setWhatsappOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setWhatsappOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-whatsapp ${whatsappOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setWhatsappOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setWhatsappOpen(false); }} onClick={(e)=>{if(whatsappOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!whatsappOpen ? <button type="button" aria-label="Open whatsapp contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setWhatsappOpen(true);}}><span className="crystal-letter">O</span></button> : (
               <span className="call-choice-panel whatsapp-choice-panel">
                 <span className="call-choice-title whatsapp-choice-title"><span className="whatsapp-crystal-logo" aria-label="WhatsApp">
@@ -80,7 +80,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-email ${emailOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setEmailOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setEmailOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-email ${emailOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setEmailOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setEmailOpen(false); }} onClick={(e)=>{if(emailOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!emailOpen ? <button type="button" aria-label="Open email contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setEmailOpen(true);}}><span className="crystal-letter">N</span></button> : (
               <span className="email-choice-panel">
                 <span className="email-crystal-logo"><Mail size={29} strokeWidth={2.2} /></span>
@@ -89,7 +89,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-instagram ${instagramOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setInstagramOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setInstagramOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-instagram ${instagramOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setInstagramOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setInstagramOpen(false); }} onClick={(e)=>{if(instagramOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!instagramOpen ? <button type="button" aria-label="Open instagram contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setInstagramOpen(true);}}><span className="crystal-letter">N</span></button> : (
               <span className="instagram-choice-panel">
                 <span className="instagram-crystal-logo"><InstagramIcon size={30} /></span>
@@ -98,7 +98,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-facebook ${facebookOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setFacebookOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setFacebookOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-facebook ${facebookOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setFacebookOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setFacebookOpen(false); }} onClick={(e)=>{if(facebookOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!facebookOpen ? <button type="button" aria-label="Open facebook contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setFacebookOpen(true);}}><span className="crystal-letter">E</span></button> : (
               <span className="facebook-choice-panel">
                 <span className="facebook-crystal-logo" aria-label="Facebook">
@@ -109,7 +109,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-website ${websiteOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setWebsiteOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setWebsiteOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-website ${websiteOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setWebsiteOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setWebsiteOpen(false); }} onClick={(e)=>{if(websiteOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!websiteOpen ? <button type="button" aria-label="Open website contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setWebsiteOpen(true);}}><span className="crystal-letter">C</span></button> : (
               <span className="website-choice-panel">
                 <span className="website-crystal-logo"><Globe2 size={30} strokeWidth={2.1} /></span>
@@ -118,7 +118,7 @@ export default function ContactDock() {
               </span>
             )}
 </div>
-          <div className={`crystal-contact crystal-tiktok ${tiktokOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setTiktokOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setTiktokOpen(false); }} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
+          <div className={`crystal-contact crystal-tiktok ${tiktokOpen ? "is-open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { closeAll(); setTiktokOpen(true); } }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setTiktokOpen(false); }} onClick={(e)=>{if(tiktokOpen && !(e.target as Element).closest("a,button")) closeAll();}} onKeyDown={(e)=>{if(e.key==="Escape"){closeAll();}}}>
 {!tiktokOpen ? <button type="button" aria-label="Open tiktok contact options" aria-expanded={false} style={{background:"transparent",border:0,color:"inherit",width:"100%",height:"100%",font:"inherit",cursor:"pointer"}} onClick={()=>{setHasTappedCrystal(true);closeAll();setTiktokOpen(true);}}><span className="crystal-letter">T</span></button> : (
               <span className="tiktok-choice-panel">
                 <span className="tiktok-crystal-logo" aria-label="TikTok">
