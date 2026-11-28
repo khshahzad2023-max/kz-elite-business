@@ -55,11 +55,11 @@ export default function Home(){
     <div className="kz-finance-steps" role="group" aria-label="How K&Z finance assistance works">
      <div className="kz-finance-step"><span>01</span><h3>Tell Us Your Needs</h3><p>Share the vehicle details and your finance enquiry.</p></div>
      <div className="kz-finance-step"><span>02</span><h3>We Assist You</h3><p>We help you connect with independent finance providers.</p></div>
-     <div className="kz-finance-step"><span>03</span><h3>Provider Decision</h3><p>The finance provider confirms eligibility, approval and terms.</p></div>
+     <div className="kz-finance-step"><span>03</span><h3>Finance Provider Assessment</h3><p>The finance provider confirms eligibility, approval and terms.</p></div>
     </div>
     <div className="kz-finance-bottom">
-     <div className="kz-finance-actions"><Link href="/finance-assistance" className="kz-finance-primary">EXPLORE FINANCE ASSISTANCE <span>↗</span></Link><a className="kz-finance-secondary" href="https://api.whatsapp.com/send?phone=96878967229&amp;text=Hello%20K%26Z%2C%20I%20would%20like%20help%20with%20car%20finance.">ASK K&amp;Z <span>↗</span></a></div>
-     <div className="kz-finance-disclosure" role="note"><span className="kz-finance-info" aria-hidden="true">ⓘ</span><div><strong>FINANCE ASSISTANCE CHARGES APPLY</strong><p>K&amp;Z charges a service fee for finance assistance. We confirm our fee with you before proceeding. Loans, approval, rates and terms are determined solely by independent finance providers; K&amp;Z is not a lender.</p></div></div>
+     <div className="kz-finance-actions"><Link href="/finance-assistance" className="kz-finance-primary">EXPLORE FINANCE ASSISTANCE <span>↗</span></Link><a className="kz-finance-secondary" href="https://api.whatsapp.com/send?phone=96878967229&amp;text=Hello%20K%26Z%2C%20I%20would%20like%20help%20with%20car%20finance.">CONTACT K&amp;Z <span>↗</span></a></div>
+     <div className="kz-finance-disclosure" role="note"><span className="kz-finance-info" aria-hidden="true">ⓘ</span><div><strong>FINANCE ASSISTANCE SERVICE CHARGES APPLY</strong><p>K&amp;Z charges a service fee for finance assistance. We confirm our fee with you before proceeding. Loans, approval, rates and terms are determined solely by independent finance providers; K&amp;Z is not a lender.</p></div></div>
     </div>
    </div>
   </section>
@@ -72,7 +72,7 @@ export default function Home(){
      <p className="kz-finance-lead">We pick up your car, take care of the required service and deliver it back to you.</p>
     </div>
     <div className="kz-finance-steps">
-     {[["⚙","Car Servicing & Maintenance"],["♧","Car Washing (Exterior & Interior)"],["◉","Tyre Replacement & Tyre Services"],["ϟ","Battery Replacement & Checkup"],["✧","Car Polishing & Detailing"],["＋","Other Automotive Requirements"]].map(([symbol,service])=><div key={service} style={{display:"flex",alignItems:"center",gap:14,padding:"18px",border:"1px solid #9bc7e25c",borderRadius:12,background:"linear-gradient(140deg,#28537f9e,#09243fdd)",boxShadow:"inset 0 1px 1px #ffffff31,0 14px 32px #0005"}}><span aria-hidden="true" style={{fontSize:28,color:"#e8c98c",minWidth:32,textAlign:"center"}}>{symbol}</span><h3 style={{fontSize:16,margin:0,lineHeight:1.4}}>{service}</h3></div>)}
+     {[["⚙","Car Servicing & Maintenance"],["♧","Car Washing (Exterior & Interior)"],["◉","Tyre Replacement & Tyre Services"],["ϟ","Battery Testing & Replacement"],["✧","Car Polishing & Detailing"],["＋","Additional Car Care Services"]].map(([symbol,service])=><div key={service} style={{display:"flex",alignItems:"center",gap:14,padding:"18px",border:"1px solid #9bc7e25c",borderRadius:12,background:"linear-gradient(140deg,#28537f9e,#09243fdd)",boxShadow:"inset 0 1px 1px #ffffff31,0 14px 32px #0005"}}><span aria-hidden="true" style={{fontSize:28,color:"#e8c98c",minWidth:32,textAlign:"center"}}>{symbol}</span><h3 style={{fontSize:16,margin:0,lineHeight:1.4}}>{service}</h3></div>)}
     </div>
     <div className="kz-finance-bottom">
      <div className="kz-finance-actions"><a className="kz-finance-primary" href="https://wa.me/96878967229?text=Hello%20K%26Z%2C%20I%20would%20like%20to%20book%20doorstep%20car%20care.">BOOK VIA WHATSAPP <span>↗</span></a></div>
@@ -93,6 +93,6 @@ export default function Home(){
    </div>
   </section>
 
-  <div className="container" style={{display:"flex",justifyContent:"flex-end",paddingBlock:"12px"}}><Link href="/admin/cars" aria-label="Open K&Z owner car dashboard" style={{display:"inline-flex",alignItems:"center",gap:8,padding:"8px 12px",border:"1px solid #b99a60",borderRadius:8,color:"#e8c98c",fontSize:11,textDecoration:"none"}}>▦ OWNER DASHBOARD</Link></div>
+  <div className="container" style={{display:"flex",justifyContent:"flex-end",paddingBlock:"12px"}}><Link className="kz-owner-dashboard-link" href="/admin/cars" aria-label="Open K&Z owner car dashboard" style={{display:"inline-flex",alignItems:"center",gap:8,padding:"8px 12px",border:"1px solid #b99a60",borderRadius:8,color:"#e8c98c",fontSize:11,textDecoration:"none"}}>▦ OWNER DASHBOARD</Link></div>
  </main>
 }
