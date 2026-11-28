@@ -1,5 +1,6 @@
 import CarShowcaseSlider from "./CarShowcaseSlider";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home(){
  return <main className="kz-home-v3">
@@ -13,7 +14,7 @@ export default function Home(){
      <p>ONE NAME • MANY SOLUTIONS</p>
      <div className="kz-home-hero-actions"><Link href="/cars">EXPLORE CARS <span>↗</span></Link><Link href="/sold-cars" className="kz-home-hero-secondary">SOLD CARS ↗</Link><a href="#who-we-are" className="kz-home-hero-secondary">OUR STORY ↓</a></div>
     </div>
-    <div className="kz-brand-mark"><img src="/kz-hero-logo-transparent.png" alt="K&Z ELITE BUSINESS"/></div>
+    <div className="kz-brand-mark"><Image src="/kz-hero-logo-transparent.png" alt="K&Z ELITE BUSINESS" width={640} height={640} style={{height:"auto",objectFit:"contain"}} sizes="(max-width: 768px) 70vw, 480px" quality={85} priority/></div>
    </div>
    <div className="kz-opening-location">MUSCAT • SULTANATE OF OMAN</div>
   </section>
@@ -22,7 +23,7 @@ export default function Home(){
    <div className="container kz-showcase-inner">
     <div className="kz-showcase-heading"><div className="kz-showcase-eyebrow"><i/> EXPLORE OUR CARS <i/></div><h2>Your Drive. <em>Your Choice.</em></h2><p>Buy, sell and find the right car with K&amp;Z.</p></div>
     <div className="kz-showcase-stage kz-showcase-stage-crown">
-     <div className="kz-showcase-photo-backdrop" aria-label="K&Z cars rotating in the background"><CarShowcaseSlider/></div>
+     <div className="kz-showcase-photo-backdrop" aria-hidden="true"><CarShowcaseSlider/></div>
      <div className="kz-showcase-options">
       <Link href="/cars" className="kz-showcase-card kz-showcase-buy"><span className="kz-showcase-symbol" aria-hidden="true">◇</span><h3>BUY CARS</h3><p>Explore our available cars with vehicle details and clear pricing.</p><span className="kz-showcase-action">EXPLORE CARS <b>›</b></span></Link>
       <Link href="/sell-your-car" className="kz-showcase-card kz-showcase-sell"><span className="kz-showcase-symbol" aria-hidden="true">✧</span><h3>SELL YOUR CAR</h3><p>Get in touch with K&amp;Z for a simple, straightforward selling enquiry.</p><span className="kz-showcase-action">SELL YOUR CAR <b>›</b></span></Link>
@@ -49,7 +50,7 @@ export default function Home(){
       <div className="kz-finance-visual-footer">YOUR CAR. YOUR CHOICE.</div>
      </div>
     </div>
-    <div className="kz-finance-steps" aria-label="How K&Z finance assistance works">
+    <div className="kz-finance-steps" role="group" aria-label="How K&Z finance assistance works">
      <div className="kz-finance-step"><span>01</span><h3>Tell Us Your Needs</h3><p>Share the vehicle details and your finance enquiry.</p></div>
      <div className="kz-finance-step"><span>02</span><h3>We Assist You</h3><p>We help you connect with independent finance providers.</p></div>
      <div className="kz-finance-step"><span>03</span><h3>Provider Decision</h3><p>The finance provider confirms eligibility, approval and terms.</p></div>
