@@ -14,13 +14,13 @@ type DbCar = {
   location: string; description: string; images: string[];
 };
 
-async function dashboardSoldCars(): Promise<SoldCar[]> {
-  if (!configured()) return [];
+async function dashboardSoldCars(): Promise<SoldCar[] | null> {
+  if (!configured()) return null;
   try {
     const response = await supabase("/rest/v1/kz_cars?select=title,year,mileage,specs,location,description,images&status=eq.sold&order=updated_at.desc&limit=100", {}, true);
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     const data: unknown = await response.json();
-    if (!Array.isArray(data)) return [];
+    if (!Array.isArray(data)) return null;
     return (data as DbCar[]).filter(car=>Array.isArray(car.images) && car.images.length>0).map(car=>({
       name: car.title,
       year: String(car.year),
@@ -29,11 +29,12 @@ async function dashboardSoldCars(): Promise<SoldCar[]> {
       details: [car.mileage, car.location].filter(Boolean),
       summary: car.description?.trim() || car.specs?.trim() || "Successfully sold by K&Z ELITE BUSINESS in Muscat.",
     }));
-  } catch { return []; }
+  } catch { return null; }
 }
 
 export default async function SoldCarsPage() {
-  const dashboard = await dashboardSoldCars();
+  const result = await dashboardSoldCars();
+  const dashboard = result ?? [];
   const existingPhotos = new Set(dashboard.flatMap(car => car.images));
   const historical = soldCars.filter(car => !car.images.some(photo => existingPhotos.has(photo)));
   const all = [...dashboard, ...historical];
@@ -54,6 +55,7 @@ export default async function SoldCarsPage() {
         <div className="eyebrow">K&Z ELITE BUSINESS</div>
         <h2 className="kz-sold-group-title">Sold Vehicle Collection</h2>
         <p>{all.length} cars showcased</p>
+        {result === null && <p role="status">Showing our historical collection. Recent sold vehicles are temporarily unavailable.</p>}
         <div className="kz-sold-grid">{all.map((car,i)=><SoldCarCard key={car.name+car.year+i} car={car} />)}</div>
       </div>
     </section>
