@@ -34,8 +34,8 @@ async function dashboardSoldCars(): Promise<SoldCar[]> {
 
 export default async function SoldCarsPage() {
   const dashboard = await dashboardSoldCars();
-  const existingKeys = new Set(dashboard.map(car => (car.name+" "+car.year).toLowerCase().trim()));
-  const historical = soldCars.filter(car=>!existingKeys.has((car.name+" "+car.year).toLowerCase().trim()));
+  const existingPhotos = new Set(dashboard.flatMap(car => car.images));
+  const historical = soldCars.filter(car => !car.images.some(photo => existingPhotos.has(photo)));
   const all = [...dashboard, ...historical];
   return <main>
     <section className="page-hero sold-page-hero">
