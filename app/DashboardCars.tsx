@@ -64,8 +64,8 @@ export default function DashboardCars() {
       (car.year >= minYear) &&
       (!price || (car.price !== null && Number(car.price) <= maxPrice))
     );
-    if (sort === "price-low") selection.sort((a, b) => Number(a.price) - Number(b.price));
-    if (sort === "price-high") selection.sort((a, b) => Number(b.price) - Number(a.price));
+    if (sort === "price-low") selection.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    if (sort === "price-high") selection.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
     if (sort === "year-new") selection.sort((a, b) => b.year - a.year);
     return selection;
   }, [available, category, query, year, price, sort]);

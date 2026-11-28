@@ -11,7 +11,7 @@ export const metadata = {
   metadataBase: new URL("https://www.kzelitebusiness.com"),
   title: "K&Z ELITE BUSINESS | Buy & Sell Cars in Muscat, Oman",
   description: "Explore cars for sale in Muscat, Oman with K&Z ELITE BUSINESS. Buy, sell, find a car and enquire about car finance assistance.",
-  robots: { index: true, follow: true },
+  robots: { index: process.env.VERCEL_ENV !== "preview", follow: process.env.VERCEL_ENV !== "preview" },
 };
 
 const nav = [
@@ -32,6 +32,18 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
           function gtag(){dataLayer.push(arguments);}
           gtag("js", new Date());
           gtag("config", "G-VGTEMG48H9");
+        `}</Script>
+        <Script id="mobile-menu-close" strategy="afterInteractive">{`
+          document.addEventListener("click", function(event) {
+            var menu = document.querySelector(".kz-mobile-menu[open]");
+            if (!menu || !(event.target instanceof Element)) return;
+            if (event.target.closest(".kz-mobile-menu-links a") || !menu.contains(event.target)) menu.removeAttribute("open");
+          });
+          document.addEventListener("keydown", function(event) {
+            if (event.key !== "Escape") return;
+            var menu = document.querySelector(".kz-mobile-menu[open]");
+            if (menu) { menu.removeAttribute("open"); menu.querySelector("summary")?.focus(); }
+          });
         `}</Script>
         <ContactAnalytics />
         <SiteIntro />
@@ -80,7 +92,7 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
                 <Link href="/sell-your-car">Sell Your Car</Link><br/>
                 <Link href="/sold-cars">Sold Cars</Link><br/>
                 <Link href="/find-a-car">Find a Car</Link><br/>
-                <Link href="/finance-assistance">Finance Assistance</Link></p>
+                <Link href="/finance-assistance">Finance Assistance</Link><br/><Link href="/#doorstep-car-care">Doorstep Car Care</Link></p>
               </div>
               <div>
                 <h4>Contact</h4>

@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useMemo } from "react";
 
 function localFestival(date: Date): string {
   const events:string[]=[];
@@ -121,7 +121,7 @@ export default function SiteIntro(){
   if (pathname !== initialPath.current) navigated.current = true;
   const quick = navigated.current || pathname !== "/";
   const festive = !quick && !!greeting;
-  const cards = greetingCards(greeting);
+  const cards = useMemo(()=>{try{return greetingCards(greeting)}catch{return []}},[greeting]);
   const [slide,setSlide]=useState(0);
   useEffect(()=>{setSlide(0);if(cards.length<=4)return;const t=setInterval(()=>setSlide(v=>(v+1)%Math.ceil(cards.length/4)),3500);return()=>clearInterval(t);},[greeting,cards.length]);
   const visibleCards=cards.slice(slide*4,slide*4+4);
@@ -130,7 +130,7 @@ export default function SiteIntro(){
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
   const symbols = islamic && greeting.includes("Diwali") ? ["☾","🪔","🏮","✦"] : islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
-  return <div key={pathname} className="site-intro-css" style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
+  return <div key={pathname} className={"site-intro-css"+(festive?" kz-intro-festive":"")} style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
     <div className="intro-mark"><img src="/kz-hero-logo-transparent.png" alt=""/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span></div>
     {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzGreetingFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}} @media(prefers-reduced-motion:reduce){.kz-greeting-float{animation:none!important}} @keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%symbols.length]}</span>)}</div>}

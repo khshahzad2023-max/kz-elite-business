@@ -59,7 +59,8 @@ export async function POST(req: Request) {
     ...Object.fromEntries(["make","model","variant","engine","transmission","origin_specs","body_type","exterior_color","features","registration_validity"].map(key=>[key,String(data[key]||"").trim().slice(0,key==="features"?2000:150)])),
     updated_at: new Date().toISOString(),
   };
-  const id = typeof data.id === "string" && /^[0-9a-f-]{36}$/i.test(data.id) ? data.id : null;
+  const id = typeof data.id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.id) ? data.id : null;
+  if (data.id != null && !id) return errorResponse("Invalid car ID",400);
   const path = id ? "/rest/v1/kz_cars?id=eq." + id : "/rest/v1/kz_cars";
   const res = await supabase(path, { method: id ? "PATCH" : "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(record) }, true);
   return NextResponse.json(await res.json().catch(() => ({ error: "Database error" })), { status: res.status });
