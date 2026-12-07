@@ -265,9 +265,9 @@ export default function AdminCars() {
       <label style={labelStyle}>Description<textarea style={inputStyle} rows={4} value={car.description} onChange={e=>setCar({...car,description:e.target.value})}/></label>
       <section className="kz-cover-editor" aria-label="Main card photo framing">
         <h3>Main Card Photo Framing</h3>
-        <p>Har car ka cover ek hi 16:10 frame mein show hota hai. Neeche ke controls se photo ko live preview mein left, right, up, down aur zoom adjust karein. 50% center hai; 0% aur 100% opposite ends hain. Original photo aur View Details gallery unchanged rahenge.</p>
+        <p>Sold cars ka cover 4:3 aur available cars ka 16:10 frame mein show hota hai. Neeche ke controls se photo ko live preview mein left, right, up, down aur zoom adjust karein. 50% center hai; 0% aur 100% opposite ends hain. Original photo aur View Details gallery unchanged rahenge.</p>
         <div className="kz-cover-editor-layout">
-          <div className="kz-car-card-photo kz-cover-editor-preview" style={{overflow:"hidden",touchAction:"none"}}>
+          <div className="kz-car-card-photo kz-cover-editor-preview" style={{overflow:"hidden",touchAction:"none",aspectRatio:car.status==="sold"?"4 / 3":"16 / 10"}}>
             {car.images[0] ? <Image src={car.images[0]} alt="Main card framing preview" width={720} height={450} sizes="(max-width: 650px) 100vw, 360px" quality={75} style={getCarCoverImageStyle(car)} /> : <span>Save the front cover photo to preview framing</span>}
           </div>
           <div className="kz-cover-editor-controls">
@@ -286,7 +286,7 @@ export default function AdminCars() {
               <button type="button" onClick={()=>setCar(v=>({...v,cover_y:Math.max(0,v.cover_y-10)}))}>↓ Move Down</button>
             </div>
             <button type="button" onClick={()=>setCar(current=>({...current,cover_zoom:100,cover_x:50,cover_y:50}))}>Reset Framing</button>
-            <small>Photo #1 remains the front cover. This setting only changes its display on the main listing card.</small>
+            <small>Photo #1 remains the front cover. Saved framing applies to the public listing card, including Sold Cars.</small>
           </div>
         </div>
       </section>
