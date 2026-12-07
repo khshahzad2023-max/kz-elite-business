@@ -59,9 +59,10 @@ export default function RootLayout({children}:{children:React.ReactNode}) {
             </Link>
             <nav className="navlinks">
               {nav.map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}
+              <Link href="/admin/cars" aria-label="Open owner dashboard" style={{whiteSpace:"nowrap",fontSize:12}}>🔒 Admin Login</Link>
               <Link className="nav-cta" href="/contact">CONTACT</Link>
             </nav>
-            <details className="kz-mobile-menu"><summary aria-label="Open navigation menu">☰ Menu</summary><div className="kz-mobile-menu-links">{nav.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}<Link href="/contact">Contact</Link></div></details>
+            <details className="kz-mobile-menu"><summary aria-label="Open navigation menu">☰ Menu</summary><div className="kz-mobile-menu-links">{nav.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}<Link href="/contact">Contact</Link><Link href="/admin/cars" aria-label="Open owner dashboard" style={{whiteSpace:"nowrap",fontSize:12}}>🔒 Admin Login</Link></div></details>
           </div>
         </header>
         {children}
