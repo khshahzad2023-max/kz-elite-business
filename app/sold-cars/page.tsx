@@ -28,7 +28,7 @@ async function dashboardSoldCars(): Promise<SoldCar[] | null> {
       images: car.images,
       cover_zoom: car.cover_zoom ?? 100, cover_x: car.cover_x, cover_y: car.cover_y,
       imageAlt: car.title+" successfully sold by K&Z ELITE BUSINESS",
-      details: [car.mileage, car.location].filter(Boolean),
+      details: soldCars.find(old => old.name === car.title && old.year === String(car.year)) ? [car.specs, car.mileage, car.location].filter(Boolean).flatMap(value => value.split(" • ")) : [car.mileage, car.location].filter(Boolean),
       summary: car.description?.trim() || car.specs?.trim() || "Successfully sold by K&Z ELITE BUSINESS in Muscat.",
     }));
   } catch { return null; }
@@ -38,7 +38,7 @@ export default async function SoldCarsPage() {
   const result = await dashboardSoldCars();
   const dashboard = result ?? [];
   const existingPhotos = new Set(dashboard.flatMap(car => car.images));
-  const historical = soldCars.filter(car => !car.images.some(photo => existingPhotos.has(photo)));
+  const historical = soldCars.filter(car => !car.images.some(photo => existingPhotos.has(photo)) && !dashboard.some(item => item.name === car.name && item.year === car.year));
   const all = [...dashboard, ...historical];
   return <main>
     <section className="page-hero sold-page-hero">
