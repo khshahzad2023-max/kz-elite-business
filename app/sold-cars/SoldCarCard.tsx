@@ -9,6 +9,14 @@ export type SoldCar = {
   summary: string;
 };
 
+function needsUnoptimized(src: string) {
+  if (src.startsWith("/")) return false;
+  try {
+    const url = new URL(src);
+    return !(url.protocol === "https:" && !url.port && ((url.hostname === "fhowcvwrjpwgeimvcndi.supabase.co" && url.pathname.startsWith("/storage/v1/object/public/kz-car-photos/")) || (url.hostname === "d2ol7oe51mr4n9.cloudfront.net" && url.pathname.startsWith("/user_3Kizw610eeYgEkKSmK3k5QDEn9N/"))));
+  } catch { return true; }
+}
+
 export default function SoldCarCard({ car, showGallery = false }: { car: SoldCar; showGallery?: boolean }) {
   return (
     <article className="sold-card">
@@ -16,7 +24,9 @@ export default function SoldCarCard({ car, showGallery = false }: { car: SoldCar
         <Image
           className="sold-image"
           src={car.images[0]}
-          unoptimized={car.images[0].startsWith("http")}
+          unoptimized={needsUnoptimized(car.images[0])}
+          loading="lazy"
+          quality={75}
           alt={car.imageAlt}
           width={720}
           height={960}
@@ -30,6 +40,9 @@ export default function SoldCarCard({ car, showGallery = false }: { car: SoldCar
             <Image
               key={image}
               src={image}
+              unoptimized={needsUnoptimized(image)}
+              loading="lazy"
+              quality={75}
               alt={`${car.imageAlt} – view ${index + 2}`}
               width={480}
               height={360}
