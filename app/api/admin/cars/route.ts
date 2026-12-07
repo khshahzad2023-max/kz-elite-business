@@ -11,6 +11,7 @@ function isApprovedCarPhoto(value: unknown): boolean {
   if (typeof value !== "string") return false;
   const storageRoot = process.env.SUPABASE_URL + "/storage/v1/object/public/kz-car-photos/";
   if (value.startsWith(storageRoot) && value.startsWith("https://")) return true;
+  if (["/sold-toyota-camry-2014.jpg","/sold-nissan-versa-2011-side.jpg","/sold-nissan-tiida-2009.jpg","/sold-bmw-640i-2013-hd.jpg","/sold-nissan-sentra-sr-2020-hd.jpg","/sold-ford-mustang-convertible-2021-hd.jpg","/sold-toyota-prado-2016-hd.jpg"].includes(value)) return true;
   // Approved first-party static listing photos, committed with original source assets.
   if (/^\/cars\/mercedes-c300-2021\/[0-9]{2}_[a-z_]+\.webp$/.test(value)) return true;
   try {
