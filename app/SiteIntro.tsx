@@ -97,6 +97,12 @@ function festival(date:Date):string{
  return [local,names.length?names.join(" • ")+" — National Day":""].filter(Boolean).join(" | ");
 }
 const aliases:Record<string,string>={"Kosovo":"XK","DR Congo":"CD","Republic of the Congo":"CG","Türkiye":"TR","Timor-Leste":"TL","Vatican City":"VA","Russia":"RU","South Korea":"KR","North Korea":"KP","Iran":"IR","Syria":"SY","Laos":"LA","Vietnam":"VN","Palestine":"PS","Côte d’Ivoire":"CI","Czechia":"CZ","United States":"US","Brunei":"BN","Micronesia":"FM","Tanzania":"TZ","Bolivia":"BO","Venezuela":"VE","Moldova":"MD","Taiwan":"TW"};
+function eventSymbol(value:string):string {
+ const themes:[RegExp,string][]=[
+ [/Civil Aviation/i,"✈️"],[/Environment|Earth Day/i,"🌍"],[/Water Day/i,"💧"],[/Oceans/i,"🌊"],[/Mental Health/i,"🧠"],[/Health Day/i,"🩺"],[/Mountain/i,"🏔️"],[/Education|Teachers|Literacy/i,"📚"],[/Women/i,"🌷"],[/Workers/i,"⚙️"],[/Families/i,"👪"],[/Youth|Children/i,"🌟"],[/Peace/i,"🕊️"],[/Tourism/i,"🧳"],[/Food/i,"🌾"],[/Transport/i,"🚆"],[/Disabilities/i,"♿"],[/Volunteer/i,"🤝"],[/Soil/i,"🌱"],[/Anti-Corruption|Human Rights/i,"⚖️"],[/Migrants/i,"🌐"],[/Happiness/i,"☀️"],[/Christmas/i,"🎄"],[/Lunar/i,"🏮"],[/Diwali/i,"🪔"],[/Eid|Islamic|Mawlid|Miraj/i,"☾"],[/New Year/i,"🎆"]
+ ];
+ return themes.find(([pattern])=>pattern.test(value))?.[1] || "✦";
+}
 function greetingCards(greeting:string){
  const display=new Intl.DisplayNames(["en"],{type:"region"});
  const codes:Record<string,string>={...aliases};
@@ -111,7 +117,7 @@ function greetingCards(greeting:string){
   return (world?group.slice(0,-" — National Day".length):group).split(" • ").filter(Boolean).map(value=>{
    const clean=value.replace(/^Happy /,"");
    const match=Object.keys(codes).sort((a,b)=>b.length-a.length).find(name=>clean===name||clean.startsWith(name+" "));
-   if(!match)return {flag:"",name:value,occasion:""};
+   if(!match || !/National Day|Independence|Republic Day|Pakistan Day/.test(clean) && !world)return {flag:"",name:value,occasion:""};
    const code=codes[match];
    const occasion=world?(["Albania","Mauritania"].includes(match)?"Independence Day":"National Day"):clean.slice(match.length).trim();
    return {flag:code.toLowerCase(),name:match,occasion:"Happy "+occasion};
@@ -135,12 +141,13 @@ export default function SiteIntro(){
   const islamic = /Eid|Ramadan|Islamic|Mawlid|Miraj/.test(greeting);
   const christmas = greeting.includes("Christmas");
   const accent = national ? "#65d8a0" : christmas ? "#ff8f91" : greeting.includes("Lunar") ? "#ffad70" : "#e5c16e";
-  const symbols = islamic && greeting.includes("Diwali") ? ["☾","🪔","🏮","✦"] : islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
+  const eventIcons = cards.filter(c=>!c.flag && !/Ramadan/.test(c.name)).map(c=>eventSymbol(c.name));
+  const symbols = eventIcons.length ? [...new Set([...eventIcons,"✦"])] : islamic && greeting.includes("Diwali") ? ["☾","🪔","🏮","✦"] : islamic ? ["☾","✦","🏮"] : christmas ? ["❄","✦","❄"] : greeting.includes("New Year") ? ["✺","✷","✦"] : national ? ["✦","◆","✧"] : greeting.includes("Diwali") ? ["🪔","✺","✦"] : ["✦","✧","⋆"];
   return <div key={pathname} className={"site-intro-css"+(festive?" kz-intro-festive":"")} style={quick ? {animationDuration:"0.6s"} : festive ? {animationDuration:cards.length>4?"10s":"7s",backgroundColor:"#07121e",background: `radial-gradient(ellipse at 50% 55%, #17364a, #07121e 55%, #010409 90%)`} : undefined} aria-hidden="true">
     <div className="intro-beam beam-one"/><div className="intro-beam beam-two"/>
     <div className="intro-mark"><Image src="/kz-hero-logo-transparent.png" alt="" width={640} height={640} sizes="(max-width: 600px) 210px, 320px" quality={85} priority/><div className="intro-line"/><strong>K&Z ELITE BUSINESS</strong><span>ONE NAME • MANY SOLUTIONS</span></div>
     {festive && <div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden",pointerEvents:"none"}}><style>{`@keyframes kzGreetingFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}} @media(prefers-reduced-motion:reduce){.kz-greeting-float{animation:none!important}} @keyframes kzFestiveGlow{0%{opacity:0;transform:translateY(18px) scale(.7)}50%{opacity:.8}100%{opacity:.25;transform:translateY(-24px) scale(1.1)}} @media(prefers-reduced-motion:reduce){.kz-festive-spark{animation:none!important}}`}</style>{Array.from({length:18},(_,i)=><span key={i} className="kz-festive-spark" style={{position:"absolute",left:((i*37+5)%94)+"%",top:((i*23+7)%90)+"%",fontSize:16+(i%4)*10,color:accent,opacity:.35,animation:`kzFestiveGlow 2s ease ${(i%5)*.2}s both`}}>{symbols[i%symbols.length]}</span>)}</div>}
-    {festive && <div style={{position:"absolute",inset:0,zIndex:5,pointerEvents:"none"}}>{visibleCards.map((c,i)=><div key={i} className="kz-greeting-float" style={{animation:`kzGreetingFloat ${3+i*.35}s ease-in-out ${-i*.65}s infinite`,position:"absolute",...(i%2===0?{left:"4%"}:{right:"4%"}),...(i<2?{top:"8%"}:{bottom:"8%"}),width:"min(40%,240px)",textAlign:"center",color:"#fff",padding:"8px 4px",background:"#07121e99",border:"1px solid #e5c16e66",borderRadius:12}}><div style={{fontSize:"clamp(36px,8vw,76px)",lineHeight:1.2}}>{c.flag && <img src={`https://flagcdn.com/w160/${c.flag}.png`} alt={`${c.name} flag`} style={{width:"clamp(48px,10vw,100px)",height:"auto",display:"block",margin:"0 auto 6px",borderRadius:3}}/>}</div><strong style={{display:"block",fontSize:"clamp(14px,3vw,24px)",color:"#e5c16e"}}>{c.name}</strong><div style={{fontSize:"clamp(12px,2.5vw,17px)",lineHeight:1.3}}>{c.occasion}</div></div>)}</div>}
+    {festive && <div style={{position:"absolute",inset:0,zIndex:5,pointerEvents:"none"}}>{visibleCards.map((c,i)=><div key={i} className="kz-greeting-float" style={{animation:`kzGreetingFloat ${3+i*.35}s ease-in-out ${-i*.65}s infinite`,position:"absolute",...(i%2===0?{left:"4%"}:{right:"4%"}),...(i<2?{top:"8%"}:{bottom:"8%"}),width:"min(40%,240px)",textAlign:"center",color:"#fff",padding:"8px 4px",background:"#07121e99",border:"1px solid #e5c16e66",borderRadius:12}}><div style={{fontSize:"clamp(36px,8vw,76px)",lineHeight:1.2}}>{c.flag && <img src={`https://flagcdn.com/w160/${c.flag}.png`} alt={`${c.name} flag`} style={{width:"clamp(48px,10vw,100px)",height:"auto",display:"block",margin:"0 auto 6px",borderRadius:3}}/>}{!c.flag && !/Ramadan/.test(c.name) && <span style={{display:"block",margin:"0 auto 6px"}}>{eventSymbol(c.name)}</span>}</div><strong style={{display:"block",fontSize:"clamp(14px,3vw,24px)",color:"#e5c16e"}}>{c.name}</strong><div style={{fontSize:"clamp(12px,2.5vw,17px)",lineHeight:1.3}}>{c.occasion}</div></div>)}</div>}
     <div className="intro-floor"/><div className="intro-shine"/>
   </div>
 }
