@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getCarCoverImageStyle } from "../car-cover-framing";
 
 export type SoldCar = {
   name: string;
@@ -7,6 +8,9 @@ export type SoldCar = {
   imageAlt: string;
   details: string[];
   summary: string;
+  cover_zoom?: number | null;
+  cover_x?: number | null;
+  cover_y?: number | null;
 };
 
 function needsUnoptimized(src: string) {
@@ -23,6 +27,7 @@ export default function SoldCarCard({ car, showGallery = false }: { car: SoldCar
       <div className="sold-image-wrap">
         <Image
           className="sold-image"
+          style={car.cover_zoom != null ? getCarCoverImageStyle(car) : undefined}
           src={car.images[0]}
           unoptimized={needsUnoptimized(car.images[0])}
           loading="lazy"
