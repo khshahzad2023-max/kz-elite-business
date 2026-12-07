@@ -12,12 +12,13 @@ export const metadata = {
 type DbCar = {
   title: string; year: number; mileage: string; specs: string;
   location: string; description: string; images: string[];
+  cover_zoom: number | null; cover_x: number | null; cover_y: number | null;
 };
 
 async function dashboardSoldCars(): Promise<SoldCar[] | null> {
   if (!configured()) return null;
   try {
-    const response = await supabase("/rest/v1/kz_cars?select=title,year,mileage,specs,location,description,images&status=eq.sold&order=updated_at.desc&limit=100", {}, true);
+    const response = await supabase("/rest/v1/kz_cars?select=title,year,mileage,specs,location,description,images,cover_zoom,cover_x,cover_y&status=eq.sold&order=updated_at.desc&limit=100", {}, true);
     if (!response.ok) return null;
     const data: unknown = await response.json();
     if (!Array.isArray(data)) return null;
@@ -25,6 +26,7 @@ async function dashboardSoldCars(): Promise<SoldCar[] | null> {
       name: car.title,
       year: String(car.year),
       images: car.images,
+      cover_zoom: car.cover_zoom ?? 100, cover_x: car.cover_x, cover_y: car.cover_y,
       imageAlt: car.title+" successfully sold by K&Z ELITE BUSINESS",
       details: [car.mileage, car.location].filter(Boolean),
       summary: car.description?.trim() || car.specs?.trim() || "Successfully sold by K&Z ELITE BUSINESS in Muscat.",
