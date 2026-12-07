@@ -77,6 +77,11 @@ function localFestival(date: Date): string {
     "11-20":"World Children's Day",
     "11-26":"World Sustainable Transport Day",
     "12-3":"International Day of Persons with Disabilities",
+    "12-5":"International Volunteer Day • World Soil Day",
+    "12-7":"International Civil Aviation Day",
+    "12-9":"International Anti-Corruption Day",
+    "12-11":"International Mountain Day",
+    "12-18":"International Migrants Day",
     "12-10":"Human Rights Day"
   };
   if(globalDays[m+"-"+d]) events.push(globalDays[m+"-"+d]);
