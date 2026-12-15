@@ -43,7 +43,7 @@ function localFestival(date: Date): string {
     "10-25":"Kazakhstan Republic Day","10-29":"Türkiye Republic Day",
     "11-9":"Cambodia Independence Day","11-15":"Palestine National Day",
     "11-22":"Lebanon Independence Day","11-28":"Timor-Leste Independence Proclamation Day",
-    "12-5":"Thailand National Day","12-17":"Bhutan National Day"
+    "12-5":"Thailand National Day","12-16":"Kazakhstan Independence Day","12-17":"Bhutan National Day"
   };
   if(m===12 && d===2) events.push("Happy UAE National Day • Laos National Day");
   if(asianDays[m+"-"+d]) events.push(asianDays[m+"-"+d]);
@@ -81,7 +81,14 @@ function localFestival(date: Date): string {
     "12-7":"International Civil Aviation Day",
     "12-9":"International Anti-Corruption Day",
     "12-11":"International Mountain Day",
-    "12-18":"International Migrants Day",
+    "12-15":"World Turkic Language Family Day",
+    "12-18":"International Migrants Day • Arabic Language Day",
+    "12-19":"International Day of Recognition for Women Searchers of Missing Persons",
+    "12-20":"International Human Solidarity Day",
+    "12-21":"World Basketball Day • World Meditation Day",
+    "12-24":"International Anti-Cybercrime Day",
+    "12-27":"International Day of Epidemic Preparedness",
+    "1-4":"World Braille Day",
     "12-10":"Human Rights Day"
   };
   if(globalDays[m+"-"+d]) events.push(globalDays[m+"-"+d]);
@@ -99,7 +106,7 @@ function festival(date:Date):string{
 const aliases:Record<string,string>={"Kosovo":"XK","DR Congo":"CD","Republic of the Congo":"CG","Türkiye":"TR","Timor-Leste":"TL","Vatican City":"VA","Russia":"RU","South Korea":"KR","North Korea":"KP","Iran":"IR","Syria":"SY","Laos":"LA","Vietnam":"VN","Palestine":"PS","Côte d’Ivoire":"CI","Czechia":"CZ","United States":"US","Brunei":"BN","Micronesia":"FM","Tanzania":"TZ","Bolivia":"BO","Venezuela":"VE","Moldova":"MD","Taiwan":"TW"};
 function eventSymbol(value:string):string {
  const themes:[RegExp,string][]=[
- [/Civil Aviation/i,"✈️"],[/Environment|Earth Day/i,"🌍"],[/Water Day/i,"💧"],[/Oceans/i,"🌊"],[/Mental Health/i,"🧠"],[/Health Day/i,"🩺"],[/Mountain/i,"🏔️"],[/Education|Teachers|Literacy/i,"📚"],[/Women/i,"🌷"],[/Workers/i,"⚙️"],[/Families/i,"👪"],[/Youth|Children/i,"🌟"],[/Peace/i,"🕊️"],[/Tourism/i,"🧳"],[/Food/i,"🌾"],[/Transport/i,"🚆"],[/Disabilities/i,"♿"],[/Volunteer/i,"🤝"],[/Soil/i,"🌱"],[/Anti-Corruption|Human Rights/i,"⚖️"],[/Migrants/i,"🌐"],[/Happiness/i,"☀️"],[/Christmas/i,"🎄"],[/Lunar/i,"🏮"],[/Diwali/i,"🪔"],[/Eid|Islamic|Mawlid|Miraj/i,"☾"],[/New Year/i,"🎆"]
+ [/Language|Braille/i,"📚"],[/Solidarity/i,"🤝"],[/Basketball/i,"🏀"],[/Meditation/i,"🧘"],[/Cybercrime/i,"🔐"],[/Epidemic/i,"🛡️"],[/Civil Aviation/i,"✈️"],[/Environment|Earth Day/i,"🌍"],[/Water Day/i,"💧"],[/Oceans/i,"🌊"],[/Mental Health/i,"🧠"],[/Health Day/i,"🩺"],[/Mountain/i,"🏔️"],[/Education|Teachers|Literacy/i,"📚"],[/Women/i,"🌷"],[/Workers/i,"⚙️"],[/Families/i,"👪"],[/Youth|Children/i,"🌟"],[/Peace/i,"🕊️"],[/Tourism/i,"🧳"],[/Food/i,"🌾"],[/Transport/i,"🚆"],[/Disabilities/i,"♿"],[/Volunteer/i,"🤝"],[/Soil/i,"🌱"],[/Anti-Corruption|Human Rights/i,"⚖️"],[/Migrants/i,"🌐"],[/Happiness/i,"☀️"],[/Christmas/i,"🎄"],[/Lunar/i,"🏮"],[/Diwali/i,"🪔"],[/Eid|Islamic|Mawlid|Miraj/i,"☾"],[/New Year/i,"🎆"]
  ];
  return themes.find(([pattern])=>pattern.test(value))?.[1] || "✦";
 }
